@@ -1,0 +1,203 @@
+{
+  "skill": "PrototypeCrafter",
+  "version": "1.0",
+  "generated": "2025-11-03T12:15:33Z",
+  "concept": "Voz Deusto",
+  "primary_user_flow": {
+    "trigger": "A student notices the wifi is broken in building 4 — again",
+    "steps": [
+      "Opens Voz Deusto via saved link on phone home screen",
+      "Taps 'Raise your voice' on the home screen",
+      "Selects category 'Spaces & Infrastructure' from a visual grid",
+      "Types a one-sentence description: 'WiFi in building 4 has been broken for two years'",
+      "Sees a preview and taps 'Submit'",
+      "Confirmation screen: 'You're not alone — 23 people raised infrastructure issues this month. You'll hear back by [date].'"
+    ],
+    "outcome": "User feels heard, validated by community signal, and has a concrete expectation of response — all in under 60 seconds."
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "name": "Home",
+      "purpose": "Orient the user and provide a clear, single action to start",
+      "key_elements": ["PROTOTYPE watermark", "Deusto wordmark", "Community stat (e.g. '142 voices raised this month')", "Primary CTA button", "Navigation: My Submissions, Community Feed"],
+      "microcopy": {
+        "headline": "Your voice matters here.",
+        "subheadline": "Say what's on your mind. We listen, and we respond.",
+        "cta": "Raise your voice →",
+        "stat_label": "voices raised this month",
+        "helper_text": "Anonymous. Free. Takes under a minute."
+      },
+      "empty_state": "Be the first to raise something this month.",
+      "error_state": "We couldn't load your stats. Your submissions are safe — try refreshing."
+    },
+    {
+      "id": "S02",
+      "name": "Category selector",
+      "purpose": "Help the user find the right bucket for their concern without reading a wall of text",
+      "key_elements": ["Short instruction", "6 category tiles with icon + label", "'Something else' option", "Back button"],
+      "microcopy": {
+        "headline": "What's this about?",
+        "subheadline": "Pick the closest fit — you can add detail in the next step.",
+        "categories": ["Spaces & Infrastructure", "Teaching & Learning", "Student Services", "Campus Life", "Digital Tools", "Something else"],
+        "helper_text": "Not sure? Pick 'Something else' and describe it in your own words.",
+        "cta": "Not relevant"
+      },
+      "empty_state": "N/A — categories always shown",
+      "error_state": "N/A"
+    },
+    {
+      "id": "S03",
+      "name": "Submission form",
+      "purpose": "Capture the core concern with minimum friction",
+      "key_elements": ["Back button", "Category breadcrumb", "Text area (primary)", "Optional context expander", "Character counter", "Anonymity badge", "Submit button"],
+      "microcopy": {
+        "headline": "Tell us what's happening.",
+        "placeholder": "e.g. The wifi in building 4 has been broken for months and it makes it impossible to study there.",
+        "char_limit_label": "140 characters max — be direct.",
+        "optional_label": "Add more context (optional)",
+        "optional_placeholder": "Anything else that would help us understand or fix this?",
+        "anonymity_badge": "🔒 Your name is never attached to this.",
+        "cta": "Submit →",
+        "helper_text": "One sentence is enough. You can always submit more later."
+      },
+      "empty_state": "N/A",
+      "error_state": "Please write at least one sentence so we know what to look into."
+    },
+    {
+      "id": "S04",
+      "name": "Confirmation",
+      "purpose": "Close the loop immediately — make the user feel the act had meaning",
+      "key_elements": ["Success animation (simple checkmark)", "Community signal stat", "Response commitment date", "Share nudge (optional)", "Home button", "View community feed link"],
+      "microcopy": {
+        "headline": "Your voice is in. Thank you.",
+        "community_signal": "You're not alone — {{N}} people raised issues in this area this month.",
+        "response_commitment": "We commit to responding by {{date}} — {{N}} working days from now.",
+        "transparency_note": "What happens next: your submission goes to the relevant team. You'll see a status update here and get a notification when it changes.",
+        "cta_primary": "See what others are saying →",
+        "cta_secondary": "Back to home"
+      },
+      "empty_state": "N/A",
+      "error_state": "Something went wrong submitting. Your text is saved — tap to try again."
+    },
+    {
+      "id": "S05",
+      "name": "My submissions",
+      "purpose": "Let users track the status of what they've submitted",
+      "key_elements": ["List of past submissions", "Status badge per submission (Received / In Review / Responded / Resolved)", "Tap to see full detail", "Empty state for new users"],
+      "microcopy": {
+        "headline": "Your submissions",
+        "status_received": "Received",
+        "status_review": "In review",
+        "status_responded": "Response posted",
+        "status_resolved": "Resolved",
+        "empty_state_headline": "Nothing here yet.",
+        "empty_state_body": "When you raise a voice, you'll be able to track it here.",
+        "empty_state_cta": "Raise your first voice →"
+      },
+      "empty_state": "Nothing here yet. When you raise a voice, you'll be able to track it here.",
+      "error_state": "We couldn't load your submissions. Try again in a moment."
+    },
+    {
+      "id": "S06",
+      "name": "Community feed",
+      "purpose": "Show users that they are part of a community — and let them add signal strength to shared concerns",
+      "key_elements": ["Filter tabs: All / By category", "Submission cards (anonymous)", "Agreement counter + Agree button per card", "Status badge", "Back button"],
+      "microcopy": {
+        "headline": "What the community is saying",
+        "subheadline": "Tap 'Acuerdo' on anything you relate to. It adds your voice without any extra effort.",
+        "agree_cta": "Acuerdo ✓",
+        "agreed_state": "You agreed ✓",
+        "agreement_label": "people agree",
+        "status_label": "Status:",
+        "empty_state": "Nothing raised yet this month. Be the first."
+      },
+      "empty_state": "Nothing raised yet this month. Be the first — your submission shows here (anonymously) right away.",
+      "error_state": "Couldn't load the community feed. Check your connection and try again."
+    }
+  ],
+  "tone_guide": {
+    "adjectives": ["Direct", "Warm", "Accountable"],
+    "dos_donts": [
+      {
+        "do": "Your voice is in. Thank you.",
+        "dont": "Submission successfully received."
+      },
+      {
+        "do": "We commit to responding by November 14th.",
+        "dont": "Your feedback will be reviewed in due course."
+      },
+      {
+        "do": "You're not alone — 23 people raised this too.",
+        "dont": "23 similar submissions have been recorded."
+      },
+      {
+        "do": "Tell us what's happening.",
+        "dont": "Please describe your concern or suggestion in the field below."
+      },
+      {
+        "do": "🔒 Your name is never attached to this.",
+        "dont": "This platform uses anonymisation technology to protect user identity."
+      }
+    ]
+  },
+  "assumption_matrix": [
+    {
+      "assumption": "Users will complete the submission flow in under 60 seconds",
+      "test_method": "Time Task 1 (submit feedback) with a stopwatch. Note where users pause or re-read.",
+      "success_indicator": "4/5 participants complete Task 1 in under 90 seconds without moderator help",
+      "failure_indicator": "Participants pause at category selection or are confused by the text field length constraint",
+      "critical": true
+    },
+    {
+      "assumption": "The community signal stat on the confirmation screen increases perceived worth of submitting",
+      "test_method": "Ask participants after Task 1: 'How did you feel when you saw that screen?' Note emotional language vs. neutral language.",
+      "success_indicator": "3+ participants spontaneously use positive emotional words (reassured, not alone, good) about the confirmation screen",
+      "failure_indicator": "Participants ignore the stat or express scepticism about whether it's real",
+      "critical": true
+    },
+    {
+      "assumption": "The anonymity badge on the submission form is sufficient to make users trust the system",
+      "test_method": "Note whether any participant asks about anonymity before or during Task 1 without being prompted. Ask directly: 'Would you submit something sensitive using this tool?'",
+      "success_indicator": "Participants do not ask follow-up questions about anonymity after seeing the badge",
+      "failure_indicator": "Participants ask 'but who can see this?' or go to settings to verify before submitting",
+      "critical": true
+    },
+    {
+      "assumption": "Users will engage with others' submissions in the community feed without prompting",
+      "test_method": "Observe Task 4 (find feedback from others). Note dwell time and unsolicited 'Acuerdo' taps.",
+      "success_indicator": "3+ participants tap 'Acuerdo' on at least one submission without being asked to",
+      "failure_indicator": "Participants treat the feed as read-only and show no interaction",
+      "critical": false
+    },
+    {
+      "assumption": "6 categories are sufficient and recognisable to all user types (students, staff, faculty)",
+      "test_method": "During Task 1, note whether participants hesitate at category selection and which category they choose for a given test scenario.",
+      "success_indicator": "All 5 participants select a category within 10 seconds without expressing uncertainty",
+      "failure_indicator": "2+ participants say their issue doesn't fit any category or select 'Something else'",
+      "critical": false
+    },
+    {
+      "assumption": "The status tracking screen (My Submissions) gives users adequate information about what's happening",
+      "test_method": "Task 3: ask participants to find the status of a previous submission. Note whether they understand what 'In Review' means.",
+      "success_indicator": "All participants who find the screen correctly interpret their submission's status",
+      "failure_indicator": "Participants misread 'In Review' as 'Rejected' or ask 'what does this mean?'",
+      "critical": false
+    },
+    {
+      "assumption": "A web-based tool (no app install required) is an acceptable delivery format",
+      "test_method": "Observe how participants open the prototype link. Note any friction with browser-based access vs app expectations.",
+      "success_indicator": "No participant mentions app store or asks 'can I download this?'",
+      "failure_indicator": "2+ participants express preference for a dedicated app or are confused by browser-based access",
+      "critical": false
+    },
+    {
+      "assumption": "The response commitment date creates meaningful accountability rather than anxiety",
+      "test_method": "Ask: 'What would happen for you if the university didn't respond by that date?' Note whether the commitment is motivating or concerning.",
+      "success_indicator": "Participants express increased trust due to the commitment, not increased anxiety",
+      "failure_indicator": "Participants say 'that's optimistic' or 'I doubt they'll actually do it' — scepticism that undercuts the feature's value",
+      "critical": false
+    }
+  ],
+  "prototype_html_path": "outputs/prototype.html"
+}

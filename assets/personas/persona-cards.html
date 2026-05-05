@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deusto Personas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'DM Serif Display', serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: #F5F2EC;
+    color: #1a1a1a;
+    padding: 3rem 2rem 6rem;
+    min-height: 100vh;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  .header-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 1rem;
+  }
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #1a1a1a;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: #666;
+  }
+
+  /* ── PERSONA CARD ── */
+  .persona {
+    max-width: 900px;
+    margin: 0 auto 6rem;
+    position: relative;
+  }
+
+  /* ELENA — warm cream, editorial feel */
+  .persona-elena .card {
+    background: #FFF8F0;
+    border: 1px solid #E8D5C0;
+  }
+  .persona-elena .accent { color: #C4622D; }
+  .persona-elena .tag-bg { background: #FAEADA; color: #8A4010; }
+  .persona-elena .quote-bar { background: #C4622D; }
+  .persona-elena .archetype-num { color: #E8C4A0; }
+  .persona-elena .section-rule { border-color: #E8D5C0; }
+  .persona-elena .grid-col-left { background: #FFF3E6; border-right: 1px solid #E8D5C0; }
+
+  /* MARCOS — cool slate, academic weight */
+  .persona-marcos .card {
+    background: #F2F4F7;
+    border: 1px solid #C8D0DC;
+  }
+  .persona-marcos .accent { color: #2B4E8C; }
+  .persona-marcos .tag-bg { background: #DDE6F5; color: #1A3568; }
+  .persona-marcos .quote-bar { background: #2B4E8C; }
+  .persona-marcos .archetype-num { color: #C0CBDA; }
+  .persona-marcos .section-rule { border-color: #C8D0DC; }
+  .persona-marcos .grid-col-left { background: #EBF0F7; border-right: 1px solid #C8D0DC; }
+
+  /* SIRA — soft sage, open and hopeful */
+  .persona-sira .card {
+    background: #F2F7F4;
+    border: 1px solid #BFCFC6;
+  }
+  .persona-sira .accent { color: #1B6B48; }
+  .persona-sira .tag-bg { background: #D8EEE3; color: #0E4A30; }
+  .persona-sira .quote-bar { background: #1B6B48; }
+  .persona-sira .archetype-num { color: #B0CFC0; }
+  .persona-sira .section-rule { border-color: #BFCFC6; }
+  .persona-sira .grid-col-left { background: #EAF4EE; border-right: 1px solid #BFCFC6; }
+
+  .card {
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* top bar */
+  .card-topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 2rem 2.5rem 1.5rem;
+    gap: 1rem;
+  }
+  .persona-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .persona-name {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .persona-role {
+    font-size: 13px;
+    color: #666;
+    font-weight: 300;
+  }
+  .archetype-badge {
+    text-align: right;
+  }
+  .archetype-num {
+    font-family: var(--serif);
+    font-size: 5rem;
+    line-height: 1;
+    font-weight: 400;
+    display: block;
+    text-align: right;
+    font-style: italic;
+  }
+  .archetype-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    font-family: var(--mono);
+    display: block;
+    text-align: right;
+    margin-top: -4px;
+  }
+
+  .divider { height: 1px; }
+
+  /* two-column body */
+  .card-body {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 420px;
+  }
+  .grid-col-left {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .grid-col-right {
+    padding: 1.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* left column sections */
+  .left-section {}
+  .left-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 0.4rem;
+  }
+  .left-value {
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-weight: 400;
+  }
+
+  /* right column */
+  .quote-block {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .quote-bar {
+    width: 3px;
+    min-height: 100%;
+    border-radius: 2px;
+    flex-shrink: 0;
+    align-self: stretch;
+  }
+  .quote-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.55;
+    color: #2a2a2a;
+    font-weight: 400;
+  }
+
+  .right-section {}
+  .right-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .right-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #333;
+    font-weight: 300;
+  }
+  .right-text strong {
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .section-rule {
+    border: none;
+    border-top: 1px solid;
+    margin: 0;
+  }
+
+  /* tension/goal strip */
+  .strip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid;
+  }
+  .strip-cell {
+    padding: 1.25rem 2rem;
+  }
+  .strip-cell + .strip-cell {
+    border-left: 1px solid;
+  }
+  .strip-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .strip-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #2a2a2a;
+    font-weight: 300;
+  }
+  .strip-text strong {
+    font-weight: 500;
+  }
+
+  /* pain points */
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .pain-item {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 13px;
+    color: #444;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .pain-bullet {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #bbb;
+    padding-top: 2px;
+  }
+
+  /* workarounds */
+  .workaround-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .workaround-item {
+    font-size: 13px;
+    color: #444;
+    font-weight: 300;
+    line-height: 1.5;
+    padding-left: 14px;
+    border-left: 2px solid #e0e0e0;
+  }
+
+  /* design implications box */
+  .implication-box {
+    padding: 1rem 1.25rem;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+  .implication-box p {
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 300;
+    color: #2a2a2a;
+  }
+
+  @media (max-width: 640px) {
+    .card-body { grid-template-columns: 1fr; }
+    .grid-col-left { border-right: none !important; border-bottom: 1px solid; }
+    .strip-grid { grid-template-columns: 1fr; }
+    .strip-cell + .strip-cell { border-left: none !important; border-top: 1px solid; }
+    .card-topbar { grid-template-columns: 1fr; }
+    .archetype-badge { text-align: left; }
+    .archetype-num { text-align: left; font-size: 4rem; }
+    .archetype-label { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-label">University of Deusto · EmpathyMapper Output · 2025</p>
+  <h1>Three people who<br><em>have already given up</em><br>speaking up</h1>
+</div>
+
+<!-- ═══════════════════════════════════════ ELENA ═══ -->
+<div class="persona persona-elena">
+  <div class="card">
+
+    <div class="card-topbar">
+      <div>
+        <p class="persona-num">Persona 01</p>
+        <h2 class="persona-name">Elena</h2>
+        <p class="persona-role">3rd-year undergraduate, Business · 21 · Bilbao</p>
+      </div>
+      <div class="archetype-badge">
+        <span class="archetype-num">01</span>
+        <span class="archetype-label">The Silent Majority</span>
+      </div>
+    </div>
+
+    <div class="divider" style="background:#E8D5C0"></div>
+
+    <div class="card-body">
+      <div class="grid-col-left">
+        <div class="left-section">
+          <p class="left-label">A typical day</p>
+          <p class="left-value">Morning classes, canteen lunch with friends, library until 4pm, then home on the metro. Avoids campus in the afternoon — "it feels a bit dead." 40-minute commute each way, every day.</p>
+        </div>
+        <div class="left-section">
+          <p class="left-label">Digital life</p>
+          <div class="tag-row">
+            <span class="tag tag-bg">WhatsApp</span>
+            <span class="tag tag-bg">Notion</span>
+            <span class="tag tag-bg">Duolingo</span>
+            <span class="tag tag-bg">Instagram</span>
+            <span class="tag tag-bg">Deusto app</span>
+          </div>
+        </div>
+        <div class="left-section">
+          <p class="left-label">What she uses Deusto's tools for</p>
+          <p class="left-value">Grades. Timetable. That's it. Official emails go mostly unread.</p>
+        </div>
+        <div class="left-section">
+          <p class="left-label">Participation record</p>
+          <p class="left-value">Filled in one end-of-semester survey. Never attended a student council meeting. Doesn't know when they meet.</p>
+        </div>
+      </div>
+
+      <div class="grid-col-right">
+        <div class="quote-block">
+          <div class="quote-bar"></div>
+          <p class="quote-text">"I've complained about the building 4 wifi for two years. I just assumed IT knew and didn't care. I never thought to actually tell anyone officially."</p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What's actually going on</span>
+          <p class="right-text">
+            Elena has plenty to say. She notices things — the wifi, the canteen, the way the afternoon campus empties like someone pulled a plug. But she's run a quiet cost-benefit calculation and the maths don't work: <strong>speaking up officially feels like effort with no return.</strong> She's not disengaged. She's rational. The formal channels she knows about — the delegación, the suggestion box — look abandoned or intimidating, like you need a lawyer to use them. So she vents to friends on WhatsApp, where at least someone laughs or commiserates, and moves on.
+          </p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What she actually wants</span>
+          <p class="right-text">
+            Not a platform. Not a committee. Just <strong>the city-pothole experience</strong> — tap something, it goes somewhere, a few weeks later you get "fixed." She described her ideal notification: <em>"Your idea about building 4 wifi has been submitted and 47 people agree with you."</em> The number matters. It converts a solitary gripe into collective signal. It proves she's not shouting into the void.
+          </p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">Current workarounds</span>
+          <ul class="workaround-list">
+            <li class="workaround-item">WhatsApp group complaints — shared frustration without institutional reach</li>
+            <li class="workaround-item">Assumes problems are already known ("IT must know about the wifi")</li>
+            <li class="workaround-item">Absorbs friction silently rather than navigating unknown channels</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip-grid" style="border-color: #E8D5C0;">
+      <div class="strip-cell" style="border-color: #E8D5C0;">
+        <span class="strip-label">She needs</span>
+        <p class="strip-text">To express small everyday frustrations <strong>in under a minute</strong>, without navigating anything bureaucratic, and receive a simple signal that it landed somewhere real.</p>
+      </div>
+      <div class="strip-cell" style="border-color: #E8D5C0;">
+        <span class="strip-label">Design implication</span>
+        <p class="strip-text">Speed and community signal are the two load-bearing pillars. If submission takes more than 60 seconds or returns silence, Elena will never come back. <strong>The confirmation screen is as important as the submit button.</strong></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ MARCOS ═══ -->
+<div class="persona persona-marcos">
+  <div class="card">
+
+    <div class="card-topbar">
+      <div>
+        <p class="persona-num">Persona 02</p>
+        <h2 class="persona-name">Marcos</h2>
+        <p class="persona-role">PhD researcher, Social Sciences · 28–35 · Bilbao / remote</p>
+      </div>
+      <div class="archetype-badge">
+        <span class="archetype-num">02</span>
+        <span class="archetype-label">The Informed Sceptic</span>
+      </div>
+    </div>
+
+    <div class="divider" style="background:#C8D0DC"></div>
+
+    <div class="card-body">
+      <div class="grid-col-left">
+        <div class="left-section">
+          <p class="left-label">A typical week</p>
+          <p class="left-value">Mostly writing at home or in the research office. One seminar to teach. One departmental meeting a month, attended reluctantly. "I feel quite peripheral to the university's day-to-day life."</p>
+        </div>
+        <div class="left-section">
+          <p class="left-label">Digital life</p>
+          <div class="tag-row">
+            <span class="tag tag-bg">Email</span>
+            <span class="tag tag-bg">Slack</span>
+            <span class="tag tag-bg">Zotero</span>
+            <span class="tag tag-bg">AI writing tools</span>
+          </div>
+        </div>
+        <div class="left-section">
+          <p class="left-label">His relationship to participation</p>
+          <p class="left-value">Studies civic participation professionally. Has watched suggestion boxes go un-emptied for years. Finds the gap between theory and institutional practice almost comically wide.</p>
+        </div>
+        <div class="left-section">
+          <p class="left-label">Last time he felt heard</p>
+          <p class="left-value">After five emails and two meetings, a seminar room was allocated to his research group. "It should not be that hard."</p>
+        </div>
+      </div>
+
+      <div class="grid-col-right">
+        <div class="quote-block">
+          <div class="quote-bar"></div>
+          <p class="quote-text">"I study civic participation professionally and I still feel voiceless inside my own institution. The mechanisms exist on paper. Living inside them is different."</p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What's actually going on</span>
+          <p class="right-text">
+            Marcos is the most demanding user in the building — and the most instructive one. He has spent years studying what makes participation systems work or fail, and he applies that analytical lens to everything around him, including Deusto. The physical suggestion box he passes daily, apparently un-emptied since 2019, reads to him as <strong>institutional bad faith made tangible.</strong> He doesn't lack things to say. He holds back for two reasons: the opacity of what happens to ideas after submission, and the social cost of being labelled difficult in a culture where deference is the default. Both are rational fears.
+          </p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What he actually wants</span>
+          <p class="right-text">
+            Not simplicity — <strong>transparency.</strong> He wants to see the decision process, not just the decision. Which five things is the university deciding this month? Who is in the room? What criteria are being used? What weight does his submission carry relative to others? He described his ideal as being able to "weigh in, then see how the decision was made." He would tolerate a clunky interface to get that. He would not tolerate a beautiful interface that produces no accountability.
+          </p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What holds him back</span>
+          <ul class="pain-list">
+            <li class="pain-item"><span class="pain-bullet">—</span><span>The black box: submissions disappear and no audit trail exists</span></li>
+            <li class="pain-item"><span class="pain-bullet">—</span><span>Culture of deference: raising issues risks being labelled a troublemaker</span></li>
+            <li class="pain-item"><span class="pain-bullet">—</span><span>No differentiation: his substantive proposal is weighed the same as a canteen complaint</span></li>
+            <li class="pain-item"><span class="pain-bullet">—</span><span>Researcher invisibility: official communications are undergraduate-focused; he feels like an afterthought</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip-grid" style="border-color: #C8D0DC;">
+      <div class="strip-cell" style="border-color: #C8D0DC;">
+        <span class="strip-label">He needs</span>
+        <p class="strip-text">To raise a substantive concern and be able to <strong>verify that it reached the right person</strong>, understand the decision timeline, and see the outcome and reasoning — not just a status badge.</p>
+      </div>
+      <div class="strip-cell" style="border-color: #C8D0DC;">
+        <span class="strip-label">Design implication</span>
+        <p class="strip-text">Marcos is the primary POV for this project — designing for his scepticism produces a tool that also works for everyone less demanding. <strong>If the governance model isn't visible in the UI, he won't use it.</strong> Routing transparency and response accountability are non-negotiable.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ SIRA ═══ -->
+<div class="persona persona-sira">
+  <div class="card">
+
+    <div class="card-topbar">
+      <div>
+        <p class="persona-num">Persona 03</p>
+        <h2 class="persona-name">Sira</h2>
+        <p class="persona-role">International master's student or junior staff · 22–30 · recently arrived</p>
+      </div>
+      <div class="archetype-badge">
+        <span class="archetype-num">03</span>
+        <span class="archetype-label">The Peripheral Insider</span>
+      </div>
+    </div>
+
+    <div class="divider" style="background:#BFCFC6"></div>
+
+    <div class="card-body">
+      <div class="grid-col-left">
+        <div class="left-section">
+          <p class="left-label">A typical semester</p>
+          <p class="left-value">On campus most days, but navigating invisible rules. Sits in lectures surrounded by people who already know each other. Spends energy decoding what others absorb automatically.</p>
+        </div>
+        <div class="left-section">
+          <p class="left-label">Digital life</p>
+          <div class="tag-row">
+            <span class="tag tag-bg">WhatsApp</span>
+            <span class="tag tag-bg">Notion</span>
+            <span class="tag tag-bg">AI study tools</span>
+            <span class="tag tag-bg">Instagram</span>
+            <span class="tag tag-bg">Google everything</span>
+          </div>
+        </div>
+        <div class="left-section">
+          <p class="left-label">How she stays informed</p>
+          <p class="left-value">Peer-created WhatsApp groups, not official channels. Official emails arrive in Spanish and are frequently unclear. Half her survival knowledge came from a classmate, informally.</p>
+        </div>
+        <div class="left-section">
+          <p class="left-label">Last time she felt heard</p>
+          <p class="left-value">"Not yet, honestly. I feel quite invisible." — First semester, six months in.</p>
+        </div>
+      </div>
+
+      <div class="grid-col-right">
+        <div class="quote-block">
+          <div class="quote-bar"></div>
+          <p class="quote-text">"I have a whole list of things that could be better. But I don't know if it's my place to say anything yet. And I'm not sure who I'd even say it to."</p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What's actually going on</span>
+          <p class="right-text">
+            Sira arrived at Deusto carrying a notebook's worth of observations — about the onboarding process, about the Spanish-only communications, about information she needed in week one that took three weeks to find. She is, potentially, one of the most valuable sources of institutional feedback the university has access to, precisely because she sees what long-term members have stopped noticing. But she's been absorbing a quiet message since she arrived: <strong>you haven't been here long enough to complain.</strong> That's not a rule written anywhere. It's atmospheric. It's felt in the absence of spaces that feel designed for her.
+          </p>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">The specific barriers she faces</span>
+          <ul class="pain-list">
+            <li class="pain-item"><span class="pain-bullet">—</span><span><strong>Legitimacy anxiety:</strong> "I feel like maybe I need to be here longer before I have the right to complain about anything"</span></li>
+            <li class="pain-item"><span class="pain-bullet">—</span><span><strong>Language friction:</strong> Spanish bureaucratic registers she can't always navigate confidently</span></li>
+            <li class="pain-item"><span class="pain-bullet">—</span><span><strong>Invisible channels:</strong> tried the website, gave up, was told to just email the department directly — which felt wrong</span></li>
+            <li class="pain-item"><span class="pain-bullet">—</span><span><strong>Exposure risk:</strong> without anonymity, speaking up as a newcomer feels like handing over your name before you know if it's safe</span></li>
+          </ul>
+        </div>
+
+        <div class="right-section">
+          <span class="right-label">What she actually wants</span>
+          <p class="right-text">
+            Anonymity first — it's not a nice-to-have, it's the precondition for everything else. Then multilingual access: not a translated afterthought but a first-class interface. Then a response guarantee, even if the response is "we can't change this right now, and here's why." She said: <strong>"The guarantee of a response is what would make me use it."</strong> And she wants to feel that her outsider perspective is useful, not just tolerated.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip-grid" style="border-color: #BFCFC6;">
+      <div class="strip-cell" style="border-color: #BFCFC6;">
+        <span class="strip-label">She needs</span>
+        <p class="strip-text">To contribute <strong>without her identity being the price of entry</strong> — anonymous, multilingual, and designed for someone who arrived six months ago, not six years ago.</p>
+      </div>
+      <div class="strip-cell" style="border-color: #BFCFC6;">
+        <span class="strip-label">Design implication</span>
+        <p class="strip-text">Anonymity is architectural, not cosmetic — it must be verifiable, not just promised. <strong>EN/ES toggle on the home screen is MVP, not V2.</strong> A visible "your newcomer perspective is exactly what we need" framing removes the legitimacy barrier without requiring additional features.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

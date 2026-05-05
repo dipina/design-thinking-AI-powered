@@ -1,0 +1,326 @@
+{
+  "skill": "LaunchPlanner",
+  "version": "1.0",
+  "generated": "2025-11-17T09:45:00Z",
+  "mvp_promise": "Any member of the Deusto community can anonymously raise a concern or idea from their phone in under 60 seconds, see how many others share it, and receive a guaranteed response from the responsible team within 10 working days.",
+  "mvp_features": [
+    {
+      "id": "F01",
+      "name": "Anonymous micro-submission flow",
+      "user_story": "As Elena (a student), I want to submit a concern in under 60 seconds so that the effort of speaking up never exceeds the benefit.",
+      "acceptance_criteria": [
+        "User can complete home → category → form → confirmation in ≤3 taps + 1 text entry",
+        "No login required beyond Deusto SSO (authenticated anonymously at server level)",
+        "Submission is stored with category, text, timestamp, and role-group (student/staff/faculty) but NO name or identifier"
+      ],
+      "complexity": "MEDIUM",
+      "dependencies": ["F06 - Deusto SSO integration"],
+      "sprint": 1,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F02",
+      "name": "Community signal on confirmation",
+      "user_story": "As Elena, I want to see how many others have raised concerns in my category so that I know I'm not alone and the act of submitting felt worthwhile.",
+      "acceptance_criteria": [
+        "Confirmation screen displays count of submissions in same category in the past 30 days",
+        "Count updates in real time from the database",
+        "Count is labelled clearly: '[N] people raised issues in this area this month'"
+      ],
+      "complexity": "LOW",
+      "dependencies": ["F01"],
+      "sprint": 1,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F03",
+      "name": "Response commitment and routing-aware status",
+      "user_story": "As Marcos (a researcher), I want to see exactly who is reviewing my submission and by when they'll respond so that I can hold the institution accountable.",
+      "acceptance_criteria": [
+        "Every submission is automatically routed to a responsible team based on category (configurable by admin)",
+        "Submission status displays: team name + response deadline date, not just generic label",
+        "Status labels: 'Received' → 'Passed to [Team] — responding by [date]' → 'Response posted' → 'Resolved'",
+        "Default SLA is 10 working days; configurable per category by admin"
+      ],
+      "complexity": "MEDIUM",
+      "dependencies": ["F01", "F07 - Admin routing config"],
+      "sprint": 2,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F04",
+      "name": "Community feed with Acuerdo mechanic",
+      "user_story": "As Diego (admin staff), I want to see all community submissions and add my agreement to ones I share so that collective signal is visible without requiring individual effort.",
+      "acceptance_criteria": [
+        "Feed displays all submissions (anonymous) ordered by recency by default",
+        "Each card shows: category, submission text, agreement count, status badge",
+        "Single tap to agree; toggles on second tap",
+        "Agreement count updates optimistically (immediate UI update)"
+      ],
+      "complexity": "MEDIUM",
+      "dependencies": ["F01"],
+      "sprint": 2,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F05",
+      "name": "My Submissions tracking",
+      "user_story": "As Marcos, I want to see the status of everything I've submitted in one place so that I can track whether the institution has responded.",
+      "acceptance_criteria": [
+        "Authenticated view shows only the current user's submissions",
+        "Each submission shows: text, category, submission date, current status, agreement count, response (if posted)",
+        "Push notification (PWA) sent when status changes — opt-in on first submission"
+      ],
+      "complexity": "MEDIUM",
+      "dependencies": ["F01", "F03"],
+      "sprint": 3,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F06",
+      "name": "Deusto SSO integration (anonymous)",
+      "user_story": "As any Deusto community member, I want to sign in with my university account so that I don't create yet another password, but the tool never stores who I am.",
+      "acceptance_criteria": [
+        "Authentication via Deusto's existing SAML/OIDC SSO",
+        "Backend derives anonymised role token (student/staff/faculty) at login; discards all PII",
+        "Users cannot be de-anonymised from submission data even by administrators"
+      ],
+      "complexity": "HIGH",
+      "dependencies": ["IT team coordination"],
+      "sprint": 0,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F07",
+      "name": "Admin response dashboard",
+      "user_story": "As a Student Services administrator (Diego's manager), I want a simple dashboard showing incoming submissions assigned to my team so that I can respond within the SLA.",
+      "acceptance_criteria": [
+        "Secure admin web view (separate from student-facing PWA)",
+        "Shows: submission text, category, submission date, SLA countdown, current status",
+        "Admin can post a public response (visible in My Submissions to the original submitter)",
+        "Admin can update status and optionally route to another team",
+        "Email alert when new submission arrives in team queue"
+      ],
+      "complexity": "HIGH",
+      "dependencies": ["F01", "F03"],
+      "sprint": 3,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F08",
+      "name": "EN/ES language toggle",
+      "user_story": "As Nora (international student), I want to use the tool in English so that language is never a barrier to participation.",
+      "acceptance_criteria": [
+        "All UI copy available in Spanish and English",
+        "Language preference stored per user session",
+        "Toggle visible on home screen and in settings",
+        "Category labels, status messages, and microcopy all translated"
+      ],
+      "complexity": "MEDIUM",
+      "dependencies": ["F01"],
+      "sprint": 1,
+      "deferred_to_v2": false
+    },
+    {
+      "id": "F09",
+      "name": "Anonymity explainer bottom sheet",
+      "user_story": "As Marcos, I want to understand exactly how anonymity works before I submit something sensitive so that I can make an informed decision about what to share.",
+      "acceptance_criteria": [
+        "Tappable '🔒 How anonymity works' link on submission form screen",
+        "Opens bottom sheet with 3 plain-language bullets: what is stored, what admins can see, what is technically impossible to trace",
+        "Closes with single tap; does not interrupt submission flow"
+      ],
+      "complexity": "LOW",
+      "dependencies": ["F01"],
+      "sprint": 1,
+      "deferred_to_v2": false
+    }
+  ],
+  "v2_deferred_features": [
+    "Photo/document attachment on submissions",
+    "Search and filter on community feed",
+    "Share individual submission (native share sheet)",
+    "Deusto Wrapped — semestral impact report",
+    "Admin analytics dashboard (trending topics, volume over time)",
+    "Role-specific feeds (filter by student / faculty / staff)",
+    "Reverse participation: institution posts draft decisions for community reaction",
+    "Multi-language support beyond EN/ES (Basque — Euskera)"
+  ],
+  "sprint_roadmap": [
+    {
+      "sprint": 0,
+      "weeks": "1–2",
+      "goal": "Infrastructure ready; Deusto SSO integrated; design system and PWA shell established",
+      "stories": ["F06"],
+      "definition_of_done": "A test user can authenticate via Deusto SSO, the server stores an anonymised role token, and a skeleton PWA loads on mobile without errors",
+      "risk": "SSO integration requires IT team cooperation — initiate this conversation in Week 0, not Week 1. Dependency on Deusto IT availability is the highest project risk."
+    },
+    {
+      "sprint": 1,
+      "weeks": "3–4",
+      "goal": "Core submission flow live end-to-end with community signal, anonymity explainer, and bilingual UI",
+      "stories": ["F01", "F02", "F08", "F09"],
+      "definition_of_done": "A student can submit anonymously via SSO, see the community signal on confirmation, toggle EN/ES, and access the anonymity explainer — all without errors on iOS and Android",
+      "risk": "Character limit UX (140 char) may need revision if qualitative testing shows users need more space for substantive submissions"
+    },
+    {
+      "sprint": 2,
+      "weeks": "5–6",
+      "goal": "Community feed and agreement mechanic live; routing engine configured for all 6 categories",
+      "stories": ["F03", "F04", "F07 (partial — routing config only)"],
+      "definition_of_done": "Community feed shows all submissions, Acuerdo works, submissions are routed to the correct admin queue based on category, SLA countdown is visible",
+      "risk": "Routing configuration requires agreement from department heads on who owns each category — this is a governance conversation, not a technical one"
+    },
+    {
+      "sprint": 3,
+      "weeks": "7–8",
+      "goal": "Admin response dashboard live; My Submissions tracking with push notifications; soft launch to 50 pilot users",
+      "stories": ["F05", "F07"],
+      "definition_of_done": "Admins can receive, respond to, and update submissions; users receive push notifications on status change; 50 pilot users have been onboarded and submitted at least one voice",
+      "risk": "Admin adoption is the critical dependency — admins must be briefed, trained, and committed to the SLA before pilot launch"
+    },
+    {
+      "sprint": 4,
+      "weeks": "9–10",
+      "goal": "Bug fixes from pilot; performance optimisation; full community launch preparation; comms plan execution",
+      "stories": ["Polish across all features; PWA 'add to home screen' prompt; trust/governance bar on home screen"],
+      "definition_of_done": "Zero critical bugs in pilot feedback; Lighthouse PWA score ≥90; full launch comms sent; admin team confirmed ready for full volume",
+      "risk": "Pilot may reveal issues that require scope revision — buffer time for up to 3 days of rework in this sprint"
+    }
+  ],
+  "tech_stack": {
+    "frontend": {
+      "choice": "Progressive Web App — vanilla HTML/CSS/JS with Service Worker",
+      "rationale": "No app store friction; works on all devices; add-to-home-screen provides app-like feel. Avoids React/Vue overhead for a tool with 6 screens. Faster to build, easier for university IT to maintain long-term."
+    },
+    "backend": {
+      "choice": "Node.js (Express) REST API",
+      "rationale": "Low barrier for student developers; excellent SSO library ecosystem; sufficient for expected load (<500 concurrent users at peak)."
+    },
+    "database": {
+      "choice": "PostgreSQL",
+      "rationale": "Reliable, open-source, excellent JSON support for flexible submission schema. Deusto IT likely already operates PostgreSQL servers."
+    },
+    "auth": {
+      "choice": "Deusto existing SAML SSO via Passport.js SAML strategy",
+      "rationale": "No new credentials for users; institutional trust established. Server derives role token and discards PII immediately post-auth — anonymity is architectural, not a promise."
+    },
+    "hosting": {
+      "choice": "Deusto internal server or EU-region cloud (OVH / Hetzner)",
+      "rationale": "GDPR compliance requires EU data residency. Deusto IT preference for internal hosting should be respected if capacity allows. Cloud fallback ensures reliability."
+    },
+    "analytics": {
+      "choice": "Plausible Analytics (privacy-first, self-hosted option available)",
+      "rationale": "No cookies, no personal data, GDPR-compliant by design. Provides submission volume, category breakdown, and SLA compliance rates without compromising anonymity."
+    }
+  },
+  "success_metrics": [
+    {
+      "name": "Weekly active submitters",
+      "definition": "Number of unique authenticated users who submit at least one voice in a given week",
+      "target_month1": "50 users (pilot group)",
+      "target_month3": "200 users (10% of campus population)",
+      "target_month6": "500 users (25% of campus population)",
+      "data_source": "Backend submission logs (anonymised user tokens)",
+      "type": "leading"
+    },
+    {
+      "name": "SLA compliance rate",
+      "definition": "Percentage of submissions receiving an admin response within the committed 10 working days",
+      "target_month1": "80% (admin team ramping up)",
+      "target_month3": "90%",
+      "target_month6": "95%",
+      "data_source": "Admin dashboard — timestamp of submission vs. timestamp of first response",
+      "type": "lagging"
+    },
+    {
+      "name": "Repeat submission rate",
+      "definition": "Percentage of users who submit a second voice within 30 days of their first",
+      "target_month1": "20%",
+      "target_month3": "35%",
+      "target_month6": "50%",
+      "data_source": "Backend (anonymous user token used again within 30 days)",
+      "type": "leading"
+    },
+    {
+      "name": "Issue resolution rate",
+      "definition": "Percentage of submissions that move to 'Resolved' status within 60 days",
+      "target_month1": "N/A (insufficient data)",
+      "target_month3": "15% resolved",
+      "target_month6": "30% resolved",
+      "data_source": "Admin dashboard status tracking",
+      "type": "lagging"
+    },
+    {
+      "name": "Community feed engagement rate",
+      "definition": "Percentage of session users who tap 'Acuerdo' on at least one submission per session",
+      "target_month1": "40%",
+      "target_month3": "55%",
+      "target_month6": "65%",
+      "data_source": "Plausible analytics (event: acuerdo_tap)",
+      "type": "leading"
+    },
+    {
+      "name": "Perceived impact score",
+      "definition": "Average rating (1–5) on the question 'I feel that my voice influences decisions at Deusto', measured via a 3-question in-app pulse (opt-in, anonymous) at Month 3 and Month 6",
+      "target_month1": "N/A — baseline only",
+      "target_month3": "3.2 / 5 (vs. estimated current baseline of 1.8)",
+      "target_month6": "3.8 / 5",
+      "data_source": "In-app anonymous pulse survey",
+      "type": "lagging"
+    }
+  ],
+  "stakeholder_communication": [
+    {
+      "group": "Undergraduate and postgraduate students",
+      "key_message": "You have things to say and we're finally making it worth saying them — in under a minute, anonymously, with a guaranteed response.",
+      "channel": "WhatsApp class groups (via student delegates), Instagram Stories, digital screens in common areas",
+      "timing": "pre-launch",
+      "owner": "Student Services + Student Council (Delegación)",
+      "cta": "Scan this QR code to be among the first to try it."
+    },
+    {
+      "group": "International students",
+      "key_message": "Your perspective as someone new to Deusto is exactly what we need. Voz Deusto works in English. No Spanish required.",
+      "channel": "International student WhatsApp groups, welcome week materials, international office newsletter",
+      "timing": "launch",
+      "owner": "International Office",
+      "cta": "Try it in English at vozdeusto.es/en"
+    },
+    {
+      "group": "Faculty",
+      "key_message": "A channel that gives students and researchers a voice — and gives you visibility into what's actually frustrating your community, without committee overhead.",
+      "channel": "Faculty mailing list, department heads meeting",
+      "timing": "pre-launch",
+      "owner": "Vice-rector for Academic Affairs",
+      "cta": "Register for the faculty briefing on [date] to see a live demo."
+    },
+    {
+      "group": "Administrative staff",
+      "key_message": "Voz Deusto will send you the issues your team is responsible for, so you can respond once rather than hearing the same problem fifty times.",
+      "channel": "Staff intranet, all-staff Teams message, admin team managers",
+      "timing": "pre-launch",
+      "owner": "Head of Student Services",
+      "cta": "Your team's dashboard is ready — log in at admin.vozdeusto.es"
+    },
+    {
+      "group": "University leadership (Rector's office)",
+      "key_message": "Voz Deusto gives us data-driven insight into community sentiment, demonstrates our commitment to participatory governance, and creates accountability that builds institutional trust.",
+      "channel": "Governing Council briefing, Rector's weekly report, press release on launch day",
+      "timing": "pre-launch",
+      "owner": "Project lead + Communications Director",
+      "cta": "See the pilot data from the first 50 users — briefing on [date]."
+    }
+  ],
+  "post_launch_feedback_loop": {
+    "review_cadence": "Admin teams review and respond to new submissions within 10 working days (SLA). A weekly digest is sent to all team managers summarising: new submissions, overdue responses, and trending topics. Monthly steering group meeting reviews aggregate data and decisions made.",
+    "response_sla": "10 working days from submission to first admin response. If deadline is missed, the submitter receives an automatic notification explaining the delay and providing a new deadline. Persistent overdue submissions escalate to the team manager after 15 days.",
+    "outcome_communication": "Every resolved submission receives a public response visible in the submitter's My Submissions view. Resolved issues are marked in the community feed. Monthly: a 'This month at Deusto' digest (email + in-app) lists issues raised, responses given, and changes implemented. Semester: Deusto Wrapped (V2) provides a narrative impact report.",
+    "governance_model": {
+      "tool_owner": "Vice-rector for Students and Community (institutional owner) + Head of Digital Innovation (technical owner)",
+      "submission_reviewer": "Designated responder in each administrative team, assigned by department head. Each category has a named primary responder and a named backup.",
+      "decision_authority": "Operational issues (facilities, IT, services): resolved by department head without committee. Policy issues: submitted to relevant committee with submission data as evidence. Issues affecting >50 community members (by agreement count) are automatically flagged to the Rector's weekly report.",
+      "public_transparency": "Monthly summary published on the Deusto intranet and Voz Deusto home screen: total submissions, categories breakdown, SLA compliance rate, issues resolved, issues deferred (with reason). The university commits to never silently closing an issue — every submission receives a substantive response, even if the answer is 'not now, because...'."
+    }
+  }
+}

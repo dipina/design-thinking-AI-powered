@@ -1,0 +1,283 @@
+{
+  "skill": "TestAnalyser",
+  "version": "1.0",
+  "generated": "2025-11-10T14:22:09Z",
+  "sus_score": 78.6,
+  "sus_grade": "Good — above average, approaching excellent. Strong foundation to iterate from.",
+  "overall_verdict": "ITERATE",
+  "assumption_validation": [
+    {
+      "assumption": "Users will complete the submission flow in under 60 seconds",
+      "status": "PARTIAL",
+      "evidence": ["T01 (Amaia): 45 seconds — confirmed", "T04 (Diego): 55 seconds — confirmed", "T05 (Nora): 35 seconds — confirmed", "T02 (Kepa): 2 minutes — refuted; paused to read all labels and question who sees the data", "T03 (Leire): 90 seconds — partial; changed category initially"],
+      "critical": true,
+      "implication": "Speed is achievable for confident users but breaks down for sceptical or unfamiliar users. The anonymity and governance questions must be answered before — not after — the submission flow for high-trust users like Marcos/Kepa."
+    },
+    {
+      "assumption": "The community signal stat increases perceived worth of submitting",
+      "status": "VALIDATED",
+      "evidence": ["T01 (Amaia): 'ooh, 12 people — that's reassuring' (spontaneous positive response)", "T05 (Nora): 'seeing other people agree makes me feel less alone about this'", "T02 (Kepa): sceptical — asked 'does the university actually see these numbers?' (validates the stat exists but questions its legitimacy)"],
+      "critical": true,
+      "implication": "The community signal works emotionally for most users but requires institutional credibility markers to work for sceptical users. The stat needs a source attribution (e.g. 'verified by Deusto administration')."
+    },
+    {
+      "assumption": "The anonymity badge is sufficient to make users trust the system",
+      "status": "REFUTED",
+      "evidence": ["T02 (Kepa): went to settings first before doing anything; said 'the anonymity promise needs to be visible before I submit, not buried in settings'", "T05 (Nora): hovered over 'anonymous' label several times as if trying to verify it", "T03 (Leire): asked 'is this anonymous to everyone or just to students?' before Task 1"],
+      "critical": true,
+      "implication": "A badge alone is insufficient. Users need to understand the anonymity model specifically — who can see what, under what conditions. A one-tap 'How does anonymity work?' explainer must be accessible at the point of submission."
+    },
+    {
+      "assumption": "Users will engage with others' submissions in the community feed without prompting",
+      "status": "VALIDATED",
+      "evidence": ["T01 (Amaia): tapped 'agree' on 3 other submissions without being asked", "T04 (Diego): spent 3 minutes reading; said 'this is actually interesting'", "T05 (Nora): read all visible submissions in the feed"],
+      "critical": false,
+      "implication": "The community feed is a genuine engagement driver. It should be more prominent — possibly the default tab for returning users."
+    },
+    {
+      "assumption": "6 categories are sufficient and recognisable to all user types",
+      "status": "REFUTED",
+      "evidence": ["T01 (Amaia): 'the category list doesn't include my thing — there should be an other option' (Other exists but was not found)", "T03 (Leire): chose wrong category initially then changed it", "T03 (Leire): 'the word feedback is wrong for what I'm doing — I'm raising an issue, not giving feedback'"],
+      "critical": false,
+      "implication": "The category UX needs two fixes: (1) make 'Something else' more visually prominent, (2) rename the overall concept from 'feedback' to 'raise an issue' or 'voice' to match user mental models."
+    },
+    {
+      "assumption": "The status tracking screen gives adequate information about what's happening",
+      "status": "REFUTED",
+      "evidence": ["T02 (Kepa): 'In Review since October 14th — that's vague. In review by whom?'", "T03 (Leire): misread 'In Review' as 'Rejected' initially", "T03 (Leire): 'I want to see forwarded to Facilities, not just in review'", "T04 (Diego): 'would this send me a notification?'"],
+      "critical": false,
+      "implication": "Status labels need to be more specific and transparent about routing. 'In Review' should display the responsible team (e.g. 'In Review — Facilities Team'). Push notifications for status changes are expected, not optional."
+    },
+    {
+      "assumption": "Web-based delivery is acceptable without app install",
+      "status": "VALIDATED",
+      "evidence": ["No participant mentioned app store or expressed preference for native app", "T04 (Diego) asked 'is this going to be a real app?' — expressing desire for permanence, not frustration with web delivery"],
+      "critical": false,
+      "implication": "Progressive Web App (PWA) approach is validated. Should include 'Add to home screen' prompt."
+    },
+    {
+      "assumption": "The response commitment date creates accountability not anxiety",
+      "status": "VALIDATED",
+      "evidence": ["T05 (Nora): 'the response guarantee on the confirmation screen — that's the thing that would make me trust this'", "T02 (Kepa): did not express anxiety about the commitment date but did question enforceability"],
+      "critical": false,
+      "implication": "The commitment is the most important trust-building element. Pair it with a brief statement about what happens if the deadline is missed."
+    }
+  ],
+  "task_analysis": [
+    {
+      "task": "Task 1 — Submit a piece of feedback",
+      "completion_rate": "5/5",
+      "failure_type": "none",
+      "failure_location": "N/A",
+      "fix_priority": "P2"
+    },
+    {
+      "task": "Task 2 — See how many people agree with your feedback",
+      "completion_rate": "4/5",
+      "failure_type": "navigation",
+      "failure_location": "Agreement counter on community feed card — too small, missed by T03 (Leire)",
+      "fix_priority": "P1"
+    },
+    {
+      "task": "Task 3 — Check the status of a previous submission",
+      "completion_rate": "3/5",
+      "failure_type": "navigation + comprehension",
+      "failure_location": "No 'My Submissions' tab visible during submission flow; status label ambiguous ('In Review' misread as rejection)",
+      "fix_priority": "P1"
+    },
+    {
+      "task": "Task 4 — Find feedback from other community members",
+      "completion_rate": "2/5",
+      "failure_type": "navigation",
+      "failure_location": "Community feed not surfaced prominently; search feature expected but absent",
+      "fix_priority": "P1"
+    }
+  ],
+  "behavioural_patterns": [
+    {
+      "pattern": "Participants skipped onboarding/intro text and went straight to action",
+      "frequency": 4,
+      "participant_ids": ["T01", "T03", "T04", "T05"],
+      "type": "FRICTION",
+      "design_implication": "Remove or radically reduce text-based onboarding. All critical info (anonymity, response commitment) must be surfaced at point of need, not upfront."
+    },
+    {
+      "pattern": "Spontaneous agreement tapping on community feed (unsolicited)",
+      "frequency": 3,
+      "participant_ids": ["T01", "T04", "T05"],
+      "type": "DELIGHT",
+      "design_implication": "The Acuerdo mechanic works. Protect it. Make the community feed the primary return destination for users who've already submitted."
+    },
+    {
+      "pattern": "Users returned to home screen between tasks rather than using in-flow navigation",
+      "frequency": 2,
+      "participant_ids": ["T03", "T04"],
+      "type": "FRICTION",
+      "design_implication": "Bottom navigation is not visible during the submission flow. Make the bottom nav persistent across all screens."
+    },
+    {
+      "pattern": "Users tried to interact with features that don't exist (share, search, attachments)",
+      "frequency": 3,
+      "participant_ids": ["T02", "T04", "T05"],
+      "type": "SURPRISE",
+      "design_implication": "Three expected-but-missing features: (1) share a submission, (2) search the feed, (3) attach evidence. Add to V2 backlog as validated user needs."
+    },
+    {
+      "pattern": "Participants read governance/privacy settings before taking action",
+      "frequency": 2,
+      "participant_ids": ["T02", "T03"],
+      "type": "SURPRISE",
+      "design_implication": "Faculty and researchers are more governance-aware than expected. A brief visible governance statement ('Submissions reviewed by [role] within 10 days') should be on the home screen."
+    }
+  ],
+  "feedback_themes": [
+    {
+      "theme": "Status transparency is insufficient",
+      "participant_count": 4,
+      "representative_quote": "In Review since October 14th — that's vague. In review by whom?",
+      "design_implication": "Display the responsible team and next action alongside status. Replace generic labels with routing-aware language: 'Passed to Facilities Team — expected response by Nov 14'."
+    },
+    {
+      "theme": "Anonymity promise needs verification, not just assertion",
+      "participant_count": 3,
+      "representative_quote": "The anonymity thing is really important. I wouldn't submit if my name was attached.",
+      "design_implication": "Add a one-tap 'How anonymity works' tooltip or bottom sheet on the submission screen, explaining in plain language who sees what and under what conditions."
+    },
+    {
+      "theme": "The response commitment is the most trust-building element",
+      "participant_count": 3,
+      "representative_quote": "The response guarantee on the confirmation screen — that's the thing that would make me trust this.",
+      "design_implication": "Make the response commitment more prominent on the home screen, not just confirmation. Consider 'Deusto has responded to 94% of voices within 10 days' as a trust signal on the home page."
+    },
+    {
+      "theme": "Community feed drives unexpected engagement and empathy",
+      "participant_count": 4,
+      "representative_quote": "This is actually interesting — I'm seeing student issues I didn't know about.",
+      "design_implication": "For returning users, make the community feed the default home view. It creates the sense of shared community that single-submission users don't experience."
+    },
+    {
+      "theme": "Multilingual access is a blocker for international students",
+      "participant_count": 1,
+      "representative_quote": "Please make this multilingual — I almost gave up at the category selector because I wasn't sure of the Spanish term.",
+      "design_implication": "English language toggle must be in MVP, not V2. Affects 15%+ of the Deusto community. Language selector should be visible on the home screen."
+    }
+  ],
+  "issue_backlog": [
+    {
+      "id": "ISS-001",
+      "title": "Anonymity model not credibly explained",
+      "description": "The anonymity badge alone does not satisfy governance-aware users who need to understand specifically who can see their submission and under what conditions.",
+      "severity": "CRITICAL",
+      "effort": "LOW",
+      "fix_recommendation": "Add a '🔒 How anonymity works' tappable link on the submission screen that opens a bottom sheet with 3 bullets: who reviews submissions, what they can see, and what they cannot.",
+      "priority": "P0"
+    },
+    {
+      "id": "ISS-002",
+      "title": "Status labels are ambiguous and cause misreadings",
+      "description": "T03 misread 'In Review' as 'Rejected'. No routing information is shown, so users cannot understand what is actually happening with their submission.",
+      "severity": "CRITICAL",
+      "effort": "MEDIUM",
+      "fix_recommendation": "Replace 'In Review' with 'Passed to [Team Name] — responding by [date]'. Add a status legend on first visit. Include push notification when status changes.",
+      "priority": "P0"
+    },
+    {
+      "id": "ISS-003",
+      "title": "Community feed is hard to find for new users",
+      "description": "2/5 participants could not complete Task 4. The community feed is not visible during or after the submission flow without using the bottom nav.",
+      "severity": "MAJOR",
+      "effort": "LOW",
+      "fix_recommendation": "Make the confirmation screen CTA 'See what others are saying →' more prominent (primary button, not secondary). For returning users, default to feed view on home.",
+      "priority": "P1"
+    },
+    {
+      "id": "ISS-004",
+      "title": "Agreement counter is too small and easily missed",
+      "description": "T03 (Leire) could not complete Task 2 because the agreement count on feed cards was not visually prominent enough.",
+      "severity": "MAJOR",
+      "effort": "LOW",
+      "fix_recommendation": "Increase agreement count to 18px bold. Move it above the Acuerdo button, not beside it. Use the coral/red colour to draw attention.",
+      "priority": "P1"
+    },
+    {
+      "id": "ISS-005",
+      "title": "No language selector — blocks international users",
+      "description": "T05 (Nora) switched her phone language to English before starting and then discovered the prototype was Spanish-only. Language is a critical access barrier.",
+      "severity": "MAJOR",
+      "effort": "MEDIUM",
+      "fix_recommendation": "Add EN/ES toggle in the top-right of the home screen. All UI copy and category labels must be translated for MVP launch.",
+      "priority": "P1"
+    },
+    {
+      "id": "ISS-006",
+      "title": "Bottom navigation disappears during submission flow",
+      "description": "T03 and T04 returned to home screen between tasks because bottom nav was absent on form screens, breaking spatial orientation.",
+      "severity": "MAJOR",
+      "effort": "LOW",
+      "fix_recommendation": "Make bottom navigation persistent across all screens including category selection and form. Back button in nav bar handles the previous-step navigation.",
+      "priority": "P1"
+    },
+    {
+      "id": "ISS-007",
+      "title": "Governance statement absent from home screen",
+      "description": "T02 (Kepa) went to settings to find governance information before submitting. This information needs to be passively visible, not buried.",
+      "severity": "MAJOR",
+      "effort": "LOW",
+      "fix_recommendation": "Add a small trust bar below the stat card on home: 'Reviewed by [Role] · 10-day response commitment · 94% response rate'. Links to full governance page.",
+      "priority": "P1"
+    },
+    {
+      "id": "ISS-008",
+      "title": "'Something else' category is not discoverable",
+      "description": "T01 (Amaia) said her issue didn't fit any category, despite 'Other' existing. The tile was not visually differentiated enough to signal it as a catch-all.",
+      "severity": "MINOR",
+      "effort": "LOW",
+      "fix_recommendation": "Style 'Something else' tile with a dashed border and italic label to signal it as a different type of option. Place it last and make the label 'Something else? Describe it →'.",
+      "priority": "P2"
+    },
+    {
+      "id": "ISS-009",
+      "title": "No push notification for status changes",
+      "description": "T04 (Diego) explicitly asked whether status changes trigger notifications. Currently they do not — users must poll the app.",
+      "severity": "MINOR",
+      "effort": "MEDIUM",
+      "fix_recommendation": "Implement browser push notifications (PWA) for status changes. Opt-in on confirmation screen: 'Notify me when my submission gets a response →'.",
+      "priority": "P2"
+    },
+    {
+      "id": "ISS-010",
+      "title": "No attachment or evidence upload option",
+      "description": "T02 (Kepa) and T04 (Diego) both tried to attach evidence (photos, documents). Absence of this feature reduces usefulness for substantive issues.",
+      "severity": "MINOR",
+      "effort": "HIGH",
+      "fix_recommendation": "Defer to V2. For MVP, add a text field: 'Link to evidence (optional)' as a low-effort alternative.",
+      "priority": "P3"
+    }
+  ],
+  "iteration_brief": {
+    "verdict": "ITERATE",
+    "changes_required": [
+      "ISS-001: Add anonymity explainer bottom sheet on submission screen",
+      "ISS-002: Replace status labels with routing-aware language + team name + response date",
+      "ISS-003: Make community feed CTA primary on confirmation screen; default to feed for returning users",
+      "ISS-004: Enlarge and recolour agreement counter on feed cards",
+      "ISS-005: Add EN/ES language toggle to home screen; translate all UI copy",
+      "ISS-006: Make bottom navigation persistent across all screens",
+      "ISS-007: Add trust/governance bar to home screen"
+    ],
+    "elements_to_preserve": [
+      "Core 60-second submission flow — validated by 3/5 users",
+      "Community signal stat on confirmation screen — strongest emotional response in the test",
+      "Response commitment date — identified as the primary trust-building element",
+      "Acuerdo mechanic — spontaneous engagement, not prompted",
+      "Card-based feed layout — users read and engaged without instruction"
+    ],
+    "new_assumptions_to_test": [
+      "Routing-aware status labels ('Passed to Facilities Team') increase user confidence more than generic labels",
+      "An anonymity explainer bottom sheet resolves governance concerns without adding friction for casual users",
+      "Defaulting returning users to the community feed increases session length and repeat submission rate",
+      "An EN/ES toggle in a prominent position is used by international users without prompting"
+    ],
+    "recommended_next_steps": "Run a second lo-fi test (5 new participants) with the 7 P0/P1 changes implemented. Specifically recruit 2 governance-aware participants (faculty or researchers) to validate the anonymity explainer and status improvements. If the second test achieves >80% completion on Task 3 (status tracking) and at least 3/5 participants report trusting the anonymity model, proceed to Sprint 1 build."
+  }
+}

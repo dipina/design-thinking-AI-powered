@@ -1,0 +1,117 @@
+{
+  "study": "Deusto Community Participation — Interview Data",
+  "collected": "2025-10",
+  "participants": 5,
+  "interviews": [
+    {
+      "id": "P01",
+      "pseudonym": "Amaia",
+      "role": "3rd-year undergraduate, Business Administration",
+      "age": 21,
+      "years_at_deusto": 3,
+      "language": "Spanish / Basque",
+      "transcript": {
+        "A1": "I'm a third-year in Business. I've been here since I started university so three years now. I live in Bilbao so I commute every day, about 40 minutes each way.",
+        "A2": "Most days I have classes in the morning, grab lunch in the canteen with friends, then either study in the library or go home. I try to avoid being on campus in the afternoon if I can help it — it feels a bit dead.",
+        "B3": "Honestly? I can't think of a recent one. I filled out one of those end-of-semester surveys but I have no idea if anything changed. I just felt like I was ticking boxes. The last time I actually felt heard was in a seminar where the professor literally changed the assessment format because we all complained. That was two years ago.",
+        "B4": "I know there's a student council — the delegación — but I've never gone to a meeting. I don't even know when they meet. I think there's also some kind of suggestion system but I've never used it. It feels very... formal? Like you have to write an official complaint or something.",
+        "B5": "Mostly I just don't know where to go. Like, I have ideas — small things, about the canteen, about the wifi in building 4 — but I wouldn't know who to tell. And even if I did find the right person, I'd worry nothing would happen. So what's the point?",
+        "B6": "Yes! The wifi in building 4 is terrible. Everyone knows it. I've complained to friends about it for two years but never told anyone official. I guess I assumed IT already knew and just didn't care.",
+        "C7": "WhatsApp all day, obviously. Instagram. I use the Deusto app but honestly mostly just to check my grades and timetable. I love Notion — I use it for organising my notes and group projects. I also really like Duolingo because it gives you that little dopamine hit when you complete something.",
+        "C8": "Something useful! Not another event I don't care about. Maybe like — 'your idea about building 4 wifi has been submitted and 47 people agree with you'. That would actually make me feel something.",
+        "C9": "Mainly through friends and WhatsApp groups. The official Deusto emails go mostly unread. Sometimes I see stuff on Instagram but it's always very polished, very marketing-y. Nothing that feels like it's actually talking to me.",
+        "D10": "I imagine being able to just... tap something on my phone when I have a thought, and it actually goes somewhere. And then seeing an update a few weeks later saying 'here's what we did about it'. Not a wall of text — just a simple update. Like when you report a pothole in the city and the app tells you it's been fixed.",
+        "D11": "It would let me submit things in under a minute. No forms, no login drama. And it would show me that other people agree — so I know I'm not just shouting into the void. And critically, it would actually close the loop. Tell me what happened.",
+        "D12": "Just that it doesn't have to be complicated. I don't need a big platform. I just need to feel like someone is listening."
+      }
+    },
+    {
+      "id": "P02",
+      "pseudonym": "Kepa",
+      "role": "PhD student, Social Sciences",
+      "age": 28,
+      "years_at_deusto": 6,
+      "language": "Basque / Spanish",
+      "transcript": {
+        "A1": "I'm doing my PhD in social sciences, specifically on civic participation in urban communities — which makes this interview a little ironic. I've been at Deusto for six years now, first as an undergraduate and now as a researcher.",
+        "A2": "My week is very unstructured. I'm mostly in the research office or at home writing. I teach one seminar a week. I go to maybe one departmental meeting a month. I feel quite peripheral to the university's day-to-day life.",
+        "B3": "There was a moment last year when our research group managed to get a new seminar room allocated after months of emailing. But that was exhausting — it took five emails, two meetings, and invoking the head of department. It should not be that hard.",
+        "B4": "I know the formal structures very well academically — I study participation systems! But living inside one is different. The suggestion box near the faculty office looks like it hasn't been emptied since 2019. Digitally, I'm not aware of anything structured. There are surveys, but they feel extractive — data goes in, nothing comes back.",
+        "B5": "The opacity. You don't know who reads what, what the decision process is, or what criteria are used. I could write a perfectly reasoned proposal and it might go nowhere for reasons I'll never understand. That uncertainty kills motivation.",
+        "B6": "I have ideas about how the university could better support early-career researchers — things like shared equipment bookings, better communication between departments. But I don't raise them because I don't want to be seen as a troublemaker. There's a culture of deference here. You don't rock the boat.",
+        "C7": "Email, unfortunately. Zotero for references. Slack with my research group. I find most consumer apps quite exploitative of attention but I use them anyway. I respect products that are honest about what they do and why.",
+        "C8": "Something about research funding opportunities or collaborative projects. Something that could actually advance my work. Not another event for undergrads.",
+        "C9": "Email and word of mouth within my research group. The official channels are very undergraduate-focused. As a researcher I often feel invisible to the university's communication.",
+        "D10": "Total transparency. I want to know: here are the five things the university is deciding this month, here is your chance to weigh in, here is how the decision was made. Not participation theatre — actual accountability.",
+        "D11": "Radical transparency about how decisions are made. Show me the process, not just the outcome. And let different groups — students, staff, researchers — have weighted voices on things that affect them specifically.",
+        "D12": "I think the university genuinely wants to improve but doesn't have the mechanisms. The culture change is harder than the technology. Any tool you build needs to address both."
+      }
+    },
+    {
+      "id": "P03",
+      "pseudonym": "Leire",
+      "role": "Professor, Faculty of Engineering",
+      "age": 44,
+      "years_at_deusto": 12,
+      "language": "Spanish",
+      "transcript": {
+        "A1": "I'm a full professor in engineering, been here 12 years. I also coordinate the faculty's Erasmus programme, which is a big administrative load on top of teaching.",
+        "A2": "Meetings, classes, student tutorials, email. I spend probably 30% of my time on administrative things that I think could be handled much more efficiently. I love teaching but the overhead is heavy.",
+        "B3": "When my proposal for a new elective module was approved last spring. But it took 18 months of committees. The idea was good and everyone knew it was good — the process just moved at institutional speed.",
+        "B4": "There are faculty committees, department meetings, annual planning documents. I know all the channels. I use them. But they're slow and they privilege people who have time and social capital. Junior faculty, adjuncts — they have no real voice.",
+        "B5": "Time, primarily. And the sense that the effort-to-impact ratio is very poor. I can spend two hours preparing a document for a committee and it gets tabled indefinitely. I've learned to pick my battles.",
+        "B6": "I have ideas about curriculum design — interdisciplinary projects, better integration between engineering and social sciences. But raising them requires navigating departmental politics. It's easier to just do what you can within your own course.",
+        "C7": "Email, Teams, our VLE. I'm not a heavy app user outside of work tools. I've started using AI assistants for drafting and it's saved me significant time.",
+        "C8": "'Your Erasmus application process feedback has been reviewed and two changes have been implemented.' I want to see that my professional feedback leads to actual change.",
+        "C9": "Internal email lists, faculty meetings, the intranet — which is honestly terrible. Half the information I need isn't findable.",
+        "D10": "Less committee theatre, more actual dialogue. I want to propose something and have it reach the right decision-maker directly, with a clear timeline for response. And I want students to have a proper voice in curriculum — not just end-of-term surveys but real ongoing input.",
+        "D11": "A system where I could post an idea, it goes to the relevant people, they have to respond within a defined timeframe, and the outcome is public. Accountability is the key word.",
+        "D12": "Don't build another thing that nobody uses in six months. Adoption requires buy-in from leadership and a visible commitment to actually acting on what comes through the channel."
+      }
+    },
+    {
+      "id": "P04",
+      "pseudonym": "Diego",
+      "role": "Administrative staff, Student Services",
+      "age": 35,
+      "years_at_deusto": 8,
+      "language": "Spanish",
+      "transcript": {
+        "A1": "I work in Student Services — I handle things like enrolment issues, grants, complaints. I've been here 8 years. I see the university from the inside and from the student-facing side at the same time.",
+        "A2": "Every day is different. Students come in with problems, I try to solve them or direct them. A lot of my day is email and our internal systems, which are... not great.",
+        "B3": "Last month a student came in angry about a bureaucratic problem with her grant. I managed to get it resolved in two days by calling the right people. She came back to thank me. That felt meaningful but it also showed me how broken the standard process is — it only worked because I knew who to call.",
+        "B4": "I know all the formal channels. The problem is students don't know them, and even when they do, the channels are slow or intimidating. We get students who come in saying they tried to submit a complaint online and gave up because the form was too complicated.",
+        "B5": "For me personally? I feel quite voiceless about process improvements. I see inefficiencies every day but there's no clear way to flag them upward. I put things in my annual review but I don't know if anyone reads it.",
+        "B6": "I have a running mental list of process improvements that would save hours of staff time and reduce student frustration. Things like a better FAQ, a chatbot for common questions. I've mentioned them in team meetings but nothing moves.",
+        "C7": "Teams, Outlook, our internal CRM. Personally I use Instagram and LinkedIn. I'm pretty tech-comfortable.",
+        "C8": "Something that tells me a student issue has been pre-handled — like, 'here's what this student needs before they arrive at your desk'. Proactive rather than reactive.",
+        "C9": "Internal email and Teams. The staff intranet has information but it's very hard to navigate. I often find out about university news from students.",
+        "D10": "A system where student feedback and staff observations feed into the same place. Right now they're completely separate. Students complain to me; I have no mechanism to escalate that feedback structurally.",
+        "D11": "Something that captures the small everyday frictions — not just the big complaints — and aggregates them so patterns become visible to decision-makers. The signal is already there in my daily interactions. It's just lost.",
+        "D12": "The people who most need to be heard — students with problems, junior staff with observations — are least likely to use formal channels. Whatever you build needs to be radically easy to use."
+      }
+    },
+    {
+      "id": "P05",
+      "pseudonym": "Nora",
+      "role": "1st-year Master's student, Education Technology",
+      "age": 23,
+      "years_at_deusto": 0.5,
+      "language": "English / Spanish",
+      "transcript": {
+        "A1": "I'm a first-year master's student in Education Technology. I'm originally from Germany, so this is my first semester in Spain. I'm still finding my feet here.",
+        "A2": "Classes, studying, trying to figure out how things work here. I'm on campus most days but I still feel like an outsider. I don't know the informal networks that Spanish students have built up over years.",
+        "B3": "Not yet, honestly. I feel quite invisible. I'm not sure who to talk to about things. The systems here are different from Germany — more... informal? I don't know the right channels.",
+        "B4": "I don't really know what the formal channels are. I tried to find information on the website and it's quite confusing. I asked another student and she said to just email the department directly, but that felt weird.",
+        "B5": "Not knowing where to go. Language, sometimes — my Spanish is OK but when things get bureaucratic I lose confidence. And not knowing if my opinion as a new student counts — I feel like maybe I need to be here longer before I have the right to complain about anything.",
+        "B6": "Yes — the onboarding for international students is quite poor. There's a lot of information I needed in the first two weeks that was hard to find. I have a list. But I feel like it's not my place to say anything yet.",
+        "C7": "Instagram, WhatsApp, Notion, Google everything. I love apps that reduce friction — I'm very willing to try new tools if they solve a real problem. I also use AI tools daily for studying and research.",
+        "C8": "Something in English! Half the university communications are only in Spanish. Also something like — 'three students near you are working on similar projects, want to connect?' That would be amazing.",
+        "C9": "WhatsApp groups my classmates created. The official channels — I get emails but I don't always understand what they're referring to. The app is helpful for timetables but not much else.",
+        "D10": "International students having a proper onboarding digital companion. A buddy system, but digital. And a way to ask questions anonymously without feeling embarrassed.",
+        "D11": "Anonymous question submission. Multilingual. With a response guarantee — even if it's 'we can't change this right now, but here's why'. The guarantee of a response is what would make me use it.",
+        "D12": "Please talk to international students more. We're paying significant fees and we often feel like an afterthought. There's a real community here but it takes so long to find it."
+      }
+    }
+  ]
+}

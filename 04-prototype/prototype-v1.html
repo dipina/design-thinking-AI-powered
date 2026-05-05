@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Voz Deusto — Prototipo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 0 40px;
+  }
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background: #fff;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .prototype-banner {
+    background: #FF5722;
+    color: #fff;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 6px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .status-bar {
+    background: #fff;
+    padding: 12px 20px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .screen.active { display: flex; }
+
+  /* Nav bar */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+  }
+  .nav-back {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #007AFF;
+    padding: 4px 8px 4px 0;
+    line-height: 1;
+  }
+  .nav-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .wordmark {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e63c14;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Content areas */
+  .content { padding: 24px 20px; flex: 1; }
+  .content-center { padding: 32px 20px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  h1 { font-size: 28px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 10px; }
+  h2 { font-size: 22px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 8px; }
+  p { font-size: 15px; color: #666; line-height: 1.5; margin-bottom: 16px; }
+  .muted { font-size: 13px; color: #999; }
+
+  /* Stat badge */
+  .stat-card {
+    background: #FFF5F3;
+    border: 1px solid #FFD5CC;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: #e63c14; }
+  .stat-label { font-size: 13px; color: #666; line-height: 1.4; }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    background: #e63c14;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:active { opacity: 0.85; }
+  .btn-secondary {
+    width: 100%;
+    background: #f5f5f5;
+    color: #333;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-ghost {
+    background: none;
+    border: none;
+    color: #e63c14;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 12px 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    display: flex;
+    border-top: 1px solid #e8e8e8;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .bottom-nav button {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 4px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: #999;
+    font-weight: 500;
+  }
+  .bottom-nav button.active { color: #e63c14; }
+  .bottom-nav .icon { font-size: 22px; }
+
+  /* Category grid */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .cat-tile {
+    border: 1.5px solid #e8e8e8;
+    border-radius: 14px;
+    padding: 16px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    background: #fff;
+  }
+  .cat-tile:hover, .cat-tile.selected { border-color: #e63c14; background: #FFF5F3; }
+  .cat-icon { font-size: 24px; margin-bottom: 6px; }
+  .cat-label { font-size: 13px; font-weight: 600; color: #1a1a1a; line-height: 1.3; }
+
+  /* Form */
+  .form-group { margin-bottom: 20px; }
+  .form-label { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; display: block; }
+  textarea {
+    width: 100%;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: none;
+    line-height: 1.5;
+    transition: border-color 0.15s;
+    height: 120px;
+  }
+  textarea:focus { outline: none; border-color: #e63c14; }
+  .char-count { font-size: 12px; color: #bbb; text-align: right; margin-top: 4px; }
+  .anon-badge {
+    background: #EAF6F0;
+    color: #1a7a4a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .category-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5f5f5;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+
+  /* Confirmation */
+  .check-circle {
+    width: 72px; height: 72px;
+    background: #e63c14;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+  }
+  .response-commit {
+    background: #f9f9f9;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: left;
+  }
+  .response-commit .label { font-size: 12px; color: #999; margin-bottom: 4px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .response-commit .value { font-size: 15px; color: #1a1a1a; font-weight: 500; }
+
+  /* Submissions list */
+  .submission-card {
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .submission-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .submission-category { font-size: 12px; color: #999; font-weight: 500; }
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .status-received { background: #e8f4fd; color: #1a5f8a; }
+  .status-review { background: #fff8e6; color: #8a6a00; }
+  .status-resolved { background: #eaf6f0; color: #1a7a4a; }
+  .submission-text { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 10px; }
+  .submission-meta { font-size: 12px; color: #bbb; }
+
+  /* Community feed */
+  .feed-card {
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .feed-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .feed-category { font-size: 12px; color: #e63c14; font-weight: 600; }
+  .feed-text { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 12px; }
+  .feed-actions { display: flex; justify-content: space-between; align-items: center; }
+  .agree-btn {
+    background: #f5f5f5;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.15s;
+  }
+  .agree-btn.agreed { background: #FFF5F3; color: #e63c14; border: 1px solid #FFD5CC; }
+  .agree-count { font-size: 13px; color: #999; }
+
+  .divider { height: 1px; background: #f0f0f0; margin: 8px -20px 16px; }
+  .section-label { font-size: 13px; font-weight: 700; color: #999; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="prototype-banner">⚠ Prototipo — No es la app real</div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>●●●●○ WiFi 🔋</span>
+  </div>
+
+  <!-- S01: HOME -->
+  <div class="screen active" id="s-home">
+    <div class="nav-bar" style="justify-content: space-between; align-items: center;">
+      <span class="wordmark">Voz Deusto</span>
+      <button class="nav-back" style="color:#999;font-size:22px;" onclick="go('s-submissions')">👤</button>
+    </div>
+    <div class="content">
+      <h1>Tu voz importa aquí.</h1>
+      <p>Di lo que piensas. Escuchamos y respondemos.</p>
+      <div class="stat-card">
+        <div>
+          <div class="stat-num">142</div>
+        </div>
+        <div class="stat-label">voces elevadas este mes por la comunidad Deusto</div>
+      </div>
+      <p class="muted" style="text-align:center; margin-bottom: 24px;">Anónimo · Gratuito · Menos de un minuto</p>
+      <button class="btn-primary" onclick="go('s-category')">Eleva tu voz →</button>
+      <button class="btn-ghost" onclick="go('s-feed')">Ver qué dice la comunidad</button>
+    </div>
+    <div class="bottom-nav">
+      <button class="active" onclick="go('s-home')"><span class="icon">🏠</span>Inicio</button>
+      <button onclick="go('s-submissions')"><span class="icon">📋</span>Mis voces</button>
+      <button onclick="go('s-feed')"><span class="icon">🌐</span>Comunidad</button>
+    </div>
+  </div>
+
+  <!-- S02: CATEGORY -->
+  <div class="screen" id="s-category">
+    <div class="nav-bar">
+      <button class="nav-back" onclick="go('s-home')">‹</button>
+      <span class="nav-title">¿De qué trata?</span>
+    </div>
+    <div class="content">
+      <p style="margin-bottom: 4px;">Elige lo más cercano — puedes añadir detalle en el siguiente paso.</p>
+      <div class="cat-grid">
+        <div class="cat-tile" onclick="selectCat(this, 'Espacios e Infraestructura')">
+          <div class="cat-icon">🏛️</div>
+          <div class="cat-label">Espacios e Infraestructura</div>
+        </div>
+        <div class="cat-tile" onclick="selectCat(this, 'Enseñanza y Aprendizaje')">
+          <div class="cat-icon">📚</div>
+          <div class="cat-label">Enseñanza y Aprendizaje</div>
+        </div>
+        <div class="cat-tile" onclick="selectCat(this, 'Servicios al Estudiante')">
+          <div class="cat-icon">🎓</div>
+          <div class="cat-label">Servicios al Estudiante</div>
+        </div>
+        <div class="cat-tile" onclick="selectCat(this, 'Vida en el Campus')">
+          <div class="cat-icon">☕</div>
+          <div class="cat-label">Vida en el Campus</div>
+        </div>
+        <div class="cat-tile" onclick="selectCat(this, 'Herramientas Digitales')">
+          <div class="cat-icon">💻</div>
+          <div class="cat-label">Herramientas Digitales</div>
+        </div>
+        <div class="cat-tile" onclick="selectCat(this, 'Otra cosa')">
+          <div class="cat-icon">💬</div>
+          <div class="cat-label">Otra cosa</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="cat-next" disabled onclick="go('s-form')" style="opacity:0.4">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- S03: FORM -->
+  <div class="screen" id="s-form">
+    <div class="nav-bar">
+      <button class="nav-back" onclick="go('s-category')">‹</button>
+      <span class="nav-title">Tu voz</span>
+    </div>
+    <div class="content">
+      <div class="category-breadcrumb">
+        <span>📂</span>
+        <span id="selected-cat-label">Espacios e Infraestructura</span>
+      </div>
+      <div class="anon-badge">🔒 Tu nombre nunca aparece en esto.</div>
+      <div class="form-group">
+        <label class="form-label">¿Qué está pasando?</label>
+        <textarea id="main-text" maxlength="140" placeholder="Ej: El WiFi del edificio 4 lleva dos años roto y es imposible estudiar allí." oninput="updateCount()"></textarea>
+        <div class="char-count"><span id="char-left">140</span> caracteres restantes</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contexto adicional <span style="font-weight:400;color:#bbb">(opcional)</span></label>
+        <textarea style="height: 80px;" placeholder="¿Algo más que nos ayude a entender o resolver esto?"></textarea>
+      </div>
+      <button class="btn-primary" onclick="go('s-confirm')">Enviar →</button>
+      <button class="btn-ghost" onclick="go('s-category')">Cambiar categoría</button>
+    </div>
+  </div>
+
+  <!-- S04: CONFIRMATION -->
+  <div class="screen" id="s-confirm">
+    <div class="content-center">
+      <div style="margin-top: 20px;">
+        <div class="check-circle">✓</div>
+        <h2>Tu voz está dentro. Gracias.</h2>
+        <p style="margin-top: 8px;">No estás solo/a — <strong>23 personas</strong> han elevado voces en esta área este mes.</p>
+        <div class="response-commit">
+          <div class="label">Compromiso de respuesta</div>
+          <div class="value">Nos comprometemos a responder antes del <strong>14 de noviembre</strong></div>
+          <div class="value muted" style="margin-top: 4px;">10 días laborales desde hoy</div>
+        </div>
+        <p class="muted" style="font-size: 12px; line-height: 1.6;">¿Qué pasa ahora? Tu voz llega al equipo responsable. Verás una actualización de estado aquí y recibirás una notificación cuando cambie.</p>
+        <button class="btn-primary" style="margin-top: 20px;" onclick="go('s-feed')">Ver qué dice la comunidad →</button>
+        <button class="btn-secondary" onclick="go('s-home')">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S05: MY SUBMISSIONS -->
+  <div class="screen" id="s-submissions">
+    <div class="nav-bar" style="justify-content: space-between;">
+      <span class="nav-title">Mis voces</span>
+    </div>
+    <div class="content">
+      <div class="submission-card">
+        <div class="submission-header">
+          <div class="submission-category">Espacios e Infraestructura</div>
+          <div class="status-badge status-review">En revisión</div>
+        </div>
+        <div class="submission-text">El WiFi del edificio 4 lleva dos años roto y es imposible estudiar allí.</div>
+        <div class="submission-meta">Enviada el 3 nov · Respuesta esperada: 14 nov · 31 personas de acuerdo</div>
+      </div>
+      <div class="submission-card">
+        <div class="submission-header">
+          <div class="submission-category">Servicios al Estudiante</div>
+          <div class="status-badge status-resolved">Resuelta</div>
+        </div>
+        <div class="submission-text">La cafetería cierra demasiado pronto los viernes — a las 14h ya no queda nada caliente.</div>
+        <div class="submission-meta">Enviada el 15 oct · Resuelta el 28 oct · 18 personas de acuerdo</div>
+      </div>
+      <div class="submission-card">
+        <div class="submission-header">
+          <div class="submission-category">Herramientas Digitales</div>
+          <div class="status-badge status-received">Recibida</div>
+        </div>
+        <div class="submission-text">La plataforma de videoconferencias se cae siempre que hay más de 30 personas en una sesión.</div>
+        <div class="submission-meta">Enviada hace 2 horas · 7 personas de acuerdo</div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button onclick="go('s-home')"><span class="icon">🏠</span>Inicio</button>
+      <button class="active" onclick="go('s-submissions')"><span class="icon">📋</span>Mis voces</button>
+      <button onclick="go('s-feed')"><span class="icon">🌐</span>Comunidad</button>
+    </div>
+  </div>
+
+  <!-- S06: COMMUNITY FEED -->
+  <div class="screen" id="s-feed">
+    <div class="nav-bar" style="justify-content: space-between;">
+      <span class="nav-title">La comunidad dice</span>
+    </div>
+    <div class="content">
+      <p class="muted" style="margin-bottom: 16px;">Toca <strong>Acuerdo</strong> en lo que compartas. Añade tu voz sin esfuerzo extra.</p>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <span class="feed-category">Espacios e Infraestructura</span>
+          <span class="status-badge status-review">En revisión</span>
+        </div>
+        <div class="feed-text">El WiFi del edificio 4 lleva dos años roto y es imposible estudiar allí.</div>
+        <div class="feed-actions">
+          <button class="agree-btn agreed" onclick="toggleAgree(this, 31)">✓ Acuerdo</button>
+          <span class="agree-count" id="count-0">31 personas de acuerdo</span>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <span class="feed-category">Vida en el Campus</span>
+          <span class="status-badge status-received">Recibida</span>
+        </div>
+        <div class="feed-text">Las zonas de estudio en silencio no se respetan porque no hay ninguna señalización clara.</div>
+        <div class="feed-actions">
+          <button class="agree-btn" onclick="toggleAgree(this, 47)">Acuerdo</button>
+          <span class="agree-count" id="count-1">47 personas de acuerdo</span>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <span class="feed-category">Servicios al Estudiante</span>
+          <span class="status-badge status-resolved">Resuelta</span>
+        </div>
+        <div class="feed-text">La información para estudiantes internacionales solo está en español y lleva a errores en la matriculación.</div>
+        <div class="feed-actions">
+          <button class="agree-btn" onclick="toggleAgree(this, 62)">Acuerdo</button>
+          <span class="agree-count" id="count-2">62 personas de acuerdo</span>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <span class="feed-category">Enseñanza y Aprendizaje</span>
+          <span class="status-badge status-review">En revisión</span>
+        </div>
+        <div class="feed-text">Las fechas de entrega de trabajos de diferentes asignaturas se acumulan siempre en la misma semana sin coordinación.</div>
+        <div class="feed-actions">
+          <button class="agree-btn" onclick="toggleAgree(this, 88)">Acuerdo</button>
+          <span class="agree-count" id="count-3">88 personas de acuerdo</span>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <span class="feed-category">Herramientas Digitales</span>
+          <span class="status-badge status-received">Recibida</span>
+        </div>
+        <div class="feed-text">La app de Deusto no funciona en Android 15 y hay que usar el navegador para todo, que es más lento.</div>
+        <div class="feed-actions">
+          <button class="agree-btn" onclick="toggleAgree(this, 19)">Acuerdo</button>
+          <span class="agree-count" id="count-4">19 personas de acuerdo</span>
+        </div>
+      </div>
+
+      <button class="btn-ghost" onclick="go('s-category')">+ Elevar tu propia voz</button>
+    </div>
+    <div class="bottom-nav">
+      <button onclick="go('s-home')"><span class="icon">🏠</span>Inicio</button>
+      <button onclick="go('s-submissions')"><span class="icon">📋</span>Mis voces</button>
+      <button class="active" onclick="go('s-feed')"><span class="icon">🌐</span>Comunidad</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedCat = '';
+
+function go(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  document.getElementById(screenId).scrollTop = 0;
+}
+
+function selectCat(tile, label) {
+  document.querySelectorAll('.cat-tile').forEach(t => t.classList.remove('selected'));
+  tile.classList.add('selected');
+  selectedCat = label;
+  const btn = document.getElementById('cat-next');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+  document.getElementById('selected-cat-label').textContent = label;
+}
+
+function updateCount() {
+  const ta = document.getElementById('main-text');
+  const left = 140 - ta.value.length;
+  document.getElementById('char-left').textContent = left;
+}
+
+function toggleAgree(btn, baseCount) {
+  const isAgreed = btn.classList.contains('agreed');
+  btn.classList.toggle('agreed');
+  const countEl = btn.parentElement.querySelector('.agree-count');
+  const newCount = isAgreed ? baseCount - 1 : baseCount + 1;
+  countEl.textContent = newCount + ' personas de acuerdo';
+  btn.textContent = isAgreed ? 'Acuerdo' : '✓ Acuerdo';
+}
+</script>
+</body>
+</html>

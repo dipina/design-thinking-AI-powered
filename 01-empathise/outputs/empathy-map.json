@@ -1,0 +1,144 @@
+{
+  "skill": "EmpathyMapper",
+  "version": "1.0",
+  "generated": "2025-11-03T10:14:22Z",
+  "source_interviews": 5,
+  "empathy_map": {
+    "says": [
+      "I filled out one of those end-of-semester surveys but I have no idea if anything changed.",
+      "I wouldn't know who to tell. And even if I did, I'd worry nothing would happen — so what's the point?",
+      "The opacity is the problem. You don't know who reads what or what the decision process is.",
+      "It feels very formal — like you have to write an official complaint.",
+      "I don't want to be seen as a troublemaker. There's a culture of deference here.",
+      "Whatever you build needs to be radically easy to use.",
+      "I feel quite invisible. I'm not sure who to talk to about things.",
+      "The official emails go mostly unread — nothing feels like it's talking to me."
+    ],
+    "thinks": [
+      "My opinion probably won't matter anyway, so why spend the energy?",
+      "The effort-to-impact ratio is too poor to justify engaging with formal channels.",
+      "Participation is for people with time and social capital — not me.",
+      "The university wants to improve but doesn't have the mechanisms.",
+      "I need proof that the system works before I trust it with my real concerns.",
+      "Raising ideas in the wrong way could damage my standing.",
+      "As a newcomer or international student, I haven't earned the right to complain yet.",
+      "If IT knew about the wifi problem, they'd fix it — so they must not care."
+    ],
+    "does": [
+      "Complains about problems informally to friends via WhatsApp — never to the university.",
+      "Skips formal suggestion channels because they look abandoned or intimidating.",
+      "Picks battles carefully; most friction is absorbed silently.",
+      "Finds workarounds (calling the right person) rather than using official processes.",
+      "Uses consumer apps daily (WhatsApp, Notion, Duolingo) that feel effortless and responsive.",
+      "Stays informed through informal peer networks, not official university communications.",
+      "Reads official university emails but rarely acts on them."
+    ],
+    "feels": [
+      "Invisible — that their daily experience of the university goes unnoticed by those who could change it.",
+      "Cynical — that formal participation channels are theatre, not genuine dialogue.",
+      "Anxious — that speaking up formally could carry social or professional consequences.",
+      "Excluded — especially among international students and early-career researchers who feel peripheral.",
+      "Occasionally hopeful — when a small win shows that the system can work.",
+      "Validated when others share the same frustration — community reduces the sense of futility.",
+      "Grateful for friction-free consumer apps and quietly resentful when the university's tools fall short."
+    ]
+  },
+  "pain_points": [
+    {
+      "rank": 1,
+      "theme": "The loop never closes",
+      "description": "Participants submit feedback or fill surveys but never find out what happened. The absence of a response makes the act of participation feel pointless and discourages future engagement.",
+      "frequency_score": 9,
+      "intensity_score": 10,
+      "combined_score": 9.5,
+      "participant_ids": ["P01", "P02", "P03", "P04", "P05"]
+    },
+    {
+      "rank": 2,
+      "theme": "Opacity of who reads what and why",
+      "description": "No visibility into the decision-making process. Participants don't know if their submission reached a human, which human, or what criteria determine action.",
+      "frequency_score": 8,
+      "intensity_score": 9,
+      "combined_score": 8.5,
+      "participant_ids": ["P02", "P03", "P04"]
+    },
+    {
+      "rank": 3,
+      "theme": "Not knowing where to go",
+      "description": "Participants have things to say but cannot identify the right channel. Formal channels are invisible or intimidating; informal channels feel ineffective.",
+      "frequency_score": 8,
+      "intensity_score": 7,
+      "combined_score": 7.5,
+      "participant_ids": ["P01", "P04", "P05"]
+    },
+    {
+      "rank": 4,
+      "theme": "Culture of deference and fear of consequence",
+      "description": "Especially among junior staff and researchers, there is a felt risk that raising issues formally could be perceived as troublemaking, damaging social standing.",
+      "frequency_score": 6,
+      "intensity_score": 9,
+      "combined_score": 7.5,
+      "participant_ids": ["P02", "P03"]
+    },
+    {
+      "rank": 5,
+      "theme": "Isolation of newcomers and international students",
+      "description": "International students and those new to the institution lack the informal networks that give long-term members access to information and influence.",
+      "frequency_score": 5,
+      "intensity_score": 9,
+      "combined_score": 7.0,
+      "participant_ids": ["P05"]
+    },
+    {
+      "rank": 6,
+      "theme": "Poor effort-to-impact ratio discourages participation",
+      "description": "The time required to engage with formal channels is high; the visible impact is low or invisible. Rational actors conserve energy and disengage.",
+      "frequency_score": 7,
+      "intensity_score": 7,
+      "combined_score": 7.0,
+      "participant_ids": ["P01", "P02", "P03"]
+    },
+    {
+      "rank": 7,
+      "theme": "Official communications feel impersonal and broadcast-only",
+      "description": "Institutional emails and the intranet feel like one-way channels. No sense that the university is listening, only announcing.",
+      "frequency_score": 6,
+      "intensity_score": 6,
+      "combined_score": 6.0,
+      "participant_ids": ["P01", "P03", "P05"]
+    }
+  ],
+  "personas": [
+    {
+      "name": "Elena",
+      "archetype": "The Silent Majority",
+      "age_range": "19–25",
+      "role": "Undergraduate or early postgraduate student",
+      "goal": "I want to improve small things about my daily university experience without jumping through bureaucratic hoops.",
+      "tension": "I'm frustrated by the effort it takes to say something simple, and by never knowing if it made any difference.",
+      "quote": "I've complained about the building 4 wifi for two years. I just assumed IT knew and didn't care. I never thought to actually tell anyone officially.",
+      "digital_behaviours": ["Heavy WhatsApp user", "Checks Duolingo daily for the streak", "Uses Notion obsessively", "Reads Deusto app only for grades and timetable"]
+    },
+    {
+      "name": "Marcos",
+      "archetype": "The Informed Sceptic",
+      "age_range": "26–45",
+      "role": "Researcher, PhD student, or senior professor",
+      "goal": "I want to raise substantive ideas and see them reach the right decision-makers, with transparent follow-through.",
+      "tension": "I'm frustrated by the opacity of institutional decision-making and the social risk of being perceived as difficult.",
+      "quote": "I study civic participation professionally and I still feel voiceless inside my own institution. The mechanisms exist on paper. Living inside them is different.",
+      "digital_behaviours": ["Email-primary", "Uses Slack for small group coordination", "Has adopted AI tools for writing", "Distrusts consumer apps but uses them"]
+    },
+    {
+      "name": "Sira",
+      "archetype": "The Peripheral Insider",
+      "age_range": "22–30",
+      "role": "International student, administrative staff member, or adjunct",
+      "goal": "I want to feel like my perspective counts even though I'm not part of the established networks.",
+      "tension": "I'm frustrated by the assumption that I need to earn the right to participate, and by systems that were designed for someone else.",
+      "quote": "I have a whole list of things that could be better. But I don't know if it's my place to say anything yet. And I'm not sure who I'd even say it to.",
+      "digital_behaviours": ["Multilingual user (apps in multiple languages)", "High digital comfort, early adopter", "Uses AI tools for studying", "Relies on peer WhatsApp groups for university information"]
+    }
+  ],
+  "key_insight": "Deusto community members are not apathetic — they have rich observations and ideas — but they have learned through experience that participation goes nowhere, so they conserve energy and disengage rather than repeatedly invest in a system that never responds."
+}

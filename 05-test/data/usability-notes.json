@@ -1,0 +1,132 @@
+{
+  "study": "Deusto Participation Tool — Usability Test Sessions",
+  "prototype_tested": "Voz Deusto — anonymous micro-feedback app",
+  "test_date": "2025-11",
+  "sessions": 5,
+  "session_duration_avg_minutes": 22,
+  "moderator_notes": "Participants used a mobile HTML prototype on their own phones. Think-aloud protocol. No assistance given unless participant was completely stuck for >90 seconds.",
+  "sus_scores": [72, 85, 68, 78, 90],
+  "sus_average": 78.6,
+  "task_completion_rates": {
+    "Task 1 — Submit a piece of feedback": "5/5 completed",
+    "Task 2 — See how many people agree with your feedback": "4/5 completed (P03 couldn't find the counter)",
+    "Task 3 — Check the status of a previous submission": "3/5 completed",
+    "Task 4 — Find feedback from other community members": "2/5 completed"
+  },
+  "sessions": [
+    {
+      "participant_id": "T01",
+      "pseudonym": "Amaia",
+      "role": "Undergraduate student",
+      "task_notes": {
+        "T1": "Completed in 45 seconds. Said 'oh this is actually easy' when she found the big submit button. Paused on the category selector — wasn't sure if her issue fit any of them.",
+        "T2": "Found the counter immediately. Said 'ooh, 12 people — that's reassuring'. Spent extra time reading other people's submissions on this screen.",
+        "T3": "Confused. Looked for a 'my submissions' tab that didn't exist. Eventually found the status via the notification screen but said it felt accidental.",
+        "T4": "Gave up after 30 seconds. Said 'I don't know where to look. Is there a search?'"
+      },
+      "verbal_feedback": [
+        "The submit button is so satisfying, it feels like sending a message.",
+        "I want to see more detail on what happened with each issue — just 'in review' tells me nothing.",
+        "The category list doesn't include my thing — there should be an 'other' option.",
+        "I'd use this every week if I knew someone was actually reading it."
+      ],
+      "observed_behaviours": [
+        "Immediately scrolled past the onboarding text without reading it.",
+        "Tapped the 'agree' button on 3 other people's submissions without being asked to.",
+        "Looked for a back button when confused — found it but it was too small."
+      ]
+    },
+    {
+      "participant_id": "T02",
+      "pseudonym": "Kepa",
+      "role": "PhD student",
+      "task_notes": {
+        "T1": "Completed in 2 minutes. Read every label carefully before submitting. Asked 'who sees this?' before tapping submit — there was no visible answer on that screen.",
+        "T2": "Found it. Expressed scepticism: 'Does the university actually see these numbers or is this just for us?'",
+        "T3": "Found the status screen. Said 'In Review since October 14th — that's vague. In review by whom?'",
+        "T4": "Explored systematically. Found the community feed but said the sort order was confusing — newest first mixed with most agreed-with."
+      },
+      "verbal_feedback": [
+        "I need to know the governance — who reads this, how often, what they do with it.",
+        "The anonymity promise needs to be visible before I submit, not buried in settings.",
+        "The status system is too binary. I want to see 'forwarded to Facilities', not just 'in review'.",
+        "This is better than what exists. But I'd need proof it works before I trust it."
+      ],
+      "observed_behaviours": [
+        "Went to settings first before doing anything else.",
+        "Read the privacy statement fully (the only participant to do so).",
+        "Typed a very long, structured submission — formatted like a memo.",
+        "Tried to find a way to attach evidence (photo, document) — no such feature exists."
+      ]
+    },
+    {
+      "participant_id": "T03",
+      "pseudonym": "Leire",
+      "role": "Professor",
+      "task_notes": {
+        "T1": "Completed in 90 seconds. Said 'this is simpler than I expected'. Chose the wrong category initially then changed it.",
+        "T2": "Could not find the agree counter on first pass. Found it after being redirected. Said 'it's too small — I nearly missed it'.",
+        "T3": "Found the status screen but misread 'In Review' as 'Rejected'. Had to look again.",
+        "T4": "Found the community feed but said 'I don't know if I should be seeing student submissions. This feels mixed up.'"
+      },
+      "verbal_feedback": [
+        "The agree counter needs to be much more prominent — that's the most important number.",
+        "I'd want to filter by role — see what other faculty are saying separately from students.",
+        "The word 'feedback' is wrong for what I'm doing. I'm raising an issue, not giving feedback.",
+        "Response time commitment needs to be on the submit screen, not after."
+      ],
+      "observed_behaviours": [
+        "Held the phone in landscape initially, then rotated to portrait.",
+        "Asked 'is this anonymous to everyone or just to students?' before Task 1.",
+        "Skipped empty state screens quickly — didn't engage with placeholder text.",
+        "Went back to home screen between every task rather than using in-flow navigation."
+      ]
+    },
+    {
+      "participant_id": "T04",
+      "pseudonym": "Diego",
+      "role": "Administrative staff",
+      "task_notes": {
+        "T1": "Completed in 55 seconds. Comfortable with the flow. Said 'this is like reporting a ticket, I know how to do this'.",
+        "T2": "Found it instantly. Said 'I'd want to see this broken down by building or service area'.",
+        "T3": "Found it but said 'I check my email for this kind of thing — would this send me a notification?'",
+        "T4": "Most engaged with this task. Spent 3 minutes reading other submissions. Said 'this is actually interesting — I'm seeing student issues I didn't know about'."
+      },
+      "verbal_feedback": [
+        "The aggregation is the best bit — seeing patterns is more useful than individual complaints.",
+        "Staff and student submissions should be visible to each other — that's where the insight is.",
+        "I'd want a dashboard view showing trending issues this week.",
+        "The submit flow is fine but I need to be able to add context — attachments, location."
+      ],
+      "observed_behaviours": [
+        "Used two thumbs for all interactions — comfortable mobile user.",
+        "Voluntarily submitted two pieces of real feedback during the session.",
+        "Tried to share a submission via the phone's native share sheet — failed, no share button.",
+        "Asked at the end if this was going to be a real app."
+      ]
+    },
+    {
+      "participant_id": "T05",
+      "pseudonym": "Nora",
+      "role": "International Master's student",
+      "task_notes": {
+        "T1": "Completed in 35 seconds — fastest of all participants. Said 'this is intuitive'.",
+        "T2": "Found immediately. Said 'seeing other people agree makes me feel less alone about this'.",
+        "T3": "Found it but expressed concern: 'What does in review mean? Is it one day or one month?'",
+        "T4": "Found the community feed and was visibly engaged. Spent time reading international student issues."
+      },
+      "verbal_feedback": [
+        "Please make this multilingual — I almost gave up at the category selector because I wasn't sure of the Spanish term.",
+        "The anonymity thing is really important. I wouldn't submit if my name was attached.",
+        "I love seeing that other people have the same problem. It makes me feel validated.",
+        "The response guarantee on the confirmation screen — that's the thing that would make me trust this."
+      ],
+      "observed_behaviours": [
+        "Switched phone language to English before starting — then noticed the prototype was Spanish-only.",
+        "Hovered over 'anonymous' label several times as if trying to verify it.",
+        "Read all visible submissions in the community feed.",
+        "Asked if international student issues would be visible to Spanish students."
+      ]
+    }
+  ]
+}

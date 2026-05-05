@@ -1,0 +1,148 @@
+{
+  "skill": "ProblemFramer",
+  "version": "1.0",
+  "generated": "2025-11-03T10:31:07Z",
+  "pov_statements": [
+    {
+      "persona": "Elena (The Silent Majority)",
+      "statement": "Elena, a busy undergraduate student, needs to express small, everyday frustrations in under a minute because the energy required to use formal channels costs more than the likely benefit of using them.",
+      "primary": false
+    },
+    {
+      "persona": "Marcos (The Informed Sceptic)",
+      "statement": "Marcos, a researcher who understands participation systems academically, needs to see genuine accountability for the ideas he raises because without visible follow-through, each act of participation erodes trust rather than building it.",
+      "primary": true
+    },
+    {
+      "persona": "Sira (The Peripheral Insider)",
+      "statement": "Sira, an international student navigating an unfamiliar institution, needs to contribute without exposing herself to judgment because she has not yet built the social capital that makes speaking up feel safe.",
+      "primary": false
+    }
+  ],
+  "primary_pov_rationale": "Marcos's POV is selected as primary because it addresses the root cause that runs across all personas: the breakdown of trust caused by closed feedback loops. Elena and Sira will benefit from the same solution, but designing for Marcos — who is the most demanding and sceptical — produces a tool that works for everyone. If it can satisfy someone who studies participation for a living, it can satisfy anyone.",
+  "hmw_questions": [
+    {
+      "question": "How might we make every submission feel like the start of a conversation, not the end of one?",
+      "scope": "MID",
+      "selected_for_ideation": true
+    },
+    {
+      "question": "How might we make the cost of participating lower than the cost of staying silent?",
+      "scope": "NARROW",
+      "selected_for_ideation": true
+    },
+    {
+      "question": "How might we turn the collective frustrations of the Deusto community into visible evidence that the university must respond to?",
+      "scope": "MID",
+      "selected_for_ideation": true
+    },
+    {
+      "question": "How might we make institutional decision-making legible to the people it affects?",
+      "scope": "WIDE",
+      "selected_for_ideation": false
+    },
+    {
+      "question": "How might we give informal observations the same weight as formal complaints?",
+      "scope": "MID",
+      "selected_for_ideation": false
+    },
+    {
+      "question": "How might we design participation that works even for people who have already given up on the university listening?",
+      "scope": "WIDE",
+      "selected_for_ideation": false
+    },
+    {
+      "question": "How might we use the moment someone experiences a problem as the moment they can report it?",
+      "scope": "NARROW",
+      "selected_for_ideation": false
+    },
+    {
+      "question": "How might we make the university's response to community input as visible as the input itself?",
+      "scope": "NARROW",
+      "selected_for_ideation": false
+    },
+    {
+      "question": "How might we help people who feel peripheral to the institution feel that their outsider perspective is an asset?",
+      "scope": "WIDE",
+      "selected_for_ideation": false
+    },
+    {
+      "question": "How might we make every member of the Deusto community feel like a co-designer of their institution?",
+      "scope": "WIDE",
+      "selected_for_ideation": false
+    }
+  ],
+  "design_brief": {
+    "challenge_summary": "Members of the University of Deusto community have rich observations about institutional life but have learned through experience that sharing them yields nothing visible. The challenge is not to create more input channels — it is to design a system where participation feels worth the effort, because the loop actually closes. We need a lightweight digital tool that captures everyday frictions and ideas, makes collective patterns visible, and commits the institution to a visible response.",
+    "primary_user": "Marcos — the informed sceptic who won't use a system he doesn't trust, and who represents the demanding standard every other user will also apply, consciously or not.",
+    "secondary_users": [
+      "Elena — the silent majority student who needs radical simplicity and low commitment",
+      "Sira — the peripheral insider (international student / junior staff) who needs safety and language accessibility"
+    ],
+    "core_need": "To express a concern or idea and receive a credible, visible response — even if the answer is 'not now, and here is why'.",
+    "key_constraints": [
+      "Must integrate with existing Deusto authentication (no new login creation)",
+      "Must be accessible on mobile without requiring app store download",
+      "Response SLA must be institutionally committed — not just a design promise",
+      "Must not require significant backend infrastructure investment (university budget context)",
+      "Must work in Spanish and English from day one (international student population)",
+      "Must protect anonymity credibly — users must be able to verify the promise, not just read it"
+    ],
+    "out_of_scope": [
+      "Replacing the formal complaints procedure (legal/HR matters)",
+      "Real-time chat or student-to-administration messaging",
+      "Curriculum or assessment feedback (already covered by end-of-term surveys)",
+      "Event promotion or announcements",
+      "Peer-to-peer social features"
+    ],
+    "success_signals": [
+      "A user submits something and returns within two weeks to check the status — without being prompted",
+      "A user who previously said 'I never bother with official channels' uses the tool unprompted",
+      "The university's administration team references tool data in a public decision or communication",
+      "International students report feeling 'less invisible' in a follow-up interview",
+      "Submission rate holds steady at 3 months (users haven't lost faith)"
+    ]
+  },
+  "assumption_map": [
+    {
+      "assumption": "Users will submit micro-feedback if the process takes under 60 seconds",
+      "status": "UNVALIDATED",
+      "evidence": "Participants described wanting speed and low effort, but no behavioural test has occurred yet"
+    },
+    {
+      "assumption": "Seeing that other people share the same concern increases the perceived worth of submitting",
+      "status": "UNVALIDATED",
+      "evidence": "P01 imagined a counter showing 47 people agree; P05 wanted to feel 'less alone' — but this is speculative"
+    },
+    {
+      "assumption": "Users will not submit if anonymity is not credibly guaranteed",
+      "status": "VALIDATED",
+      "evidence": "P02 mentioned the culture of deference and fear of consequence; P05 said she wouldn't submit if her name was attached"
+    },
+    {
+      "assumption": "A committed response SLA (e.g. within 10 working days) from the institution is achievable and meaningful",
+      "status": "UNVALIDATED",
+      "evidence": "Multiple participants wanted a response guarantee, but no institutional commitment has been secured"
+    },
+    {
+      "assumption": "Users trust the tool enough to submit real, meaningful concerns (not just safe/trivial ones)",
+      "status": "UNVALIDATED",
+      "evidence": "P02 expressed scepticism about whether data would reach decision-makers; trust is a precondition, not a given"
+    },
+    {
+      "assumption": "Mobile-first, web-based delivery achieves sufficient reach without requiring app installation",
+      "status": "VALIDATED",
+      "evidence": "All participants are heavy smartphone users; P01 and P05 showed preference for instant access over dedicated apps"
+    },
+    {
+      "assumption": "The university's administration is willing to commit to and be held publicly accountable for response times",
+      "status": "UNVALIDATED",
+      "evidence": "This is a cultural and political assumption with no evidence from interviews — requires stakeholder alignment"
+    },
+    {
+      "assumption": "Multilingual support (ES + EN) from day one is technically feasible within constraints",
+      "status": "UNVALIDATED",
+      "evidence": "P05 flagged language as a barrier; technical feasibility depends on chosen stack and team capacity"
+    }
+  ]
+}

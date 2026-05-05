@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Deusto Voice — Demo IA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#e63c14;--red-light:#FFF5F3;--red-border:#FFD5CC;
+  --slate:#2B4E8C;--slate-light:#E6F1FB;
+  --green:#1B6B48;--green-light:#EAF3DE;
+  --gray:#F5F5F3;--border:#E8E8E8;
+  --text:#1a1a1a;--muted:#666;--hint:#aaa;
+  --radius:14px;--radius-sm:8px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F0EFEB;display:flex;justify-content:center;padding:20px 16px 60px;min-height:100vh;color:var(--text)}
+.phone{width:390px;background:#fff;border-radius:40px;box-shadow:0 24px 80px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;min-height:844px}
+.proto-bar{background:var(--red);color:#fff;text-align:center;font-size:10px;font-weight:600;letter-spacing:1.5px;padding:5px;text-transform:uppercase;flex-shrink:0}
+.status-bar{padding:10px 20px 6px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;flex-shrink:0}
+.screen{display:none;flex:1;flex-direction:column;overflow-y:auto}
+.screen.active{display:flex}
+.nav{display:flex;align-items:center;padding:8px 16px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.nav-back{background:none;border:none;font-size:26px;cursor:pointer;color:var(--red);padding:4px 10px 4px 0;line-height:1}
+.nav-title{font-size:17px;font-weight:600}
+.wordmark{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.5px;text-transform:uppercase}
+.content{padding:20px;flex:1}
+h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+p{font-size:15px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.stat-card{background:var(--red-light);border:1px solid var(--red-border);border-radius:var(--radius);padding:14px 18px;margin:16px 0;display:flex;align-items:center;gap:14px}
+.stat-num{font-size:30px;font-weight:800;color:var(--red);min-width:48px}
+.stat-lbl{font-size:13px;color:var(--muted);line-height:1.4}
+.trust-bar{background:var(--gray);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;color:var(--muted);margin-bottom:20px}
+.trust-bar strong{color:var(--text)}
+.btn{width:100%;border:none;border-radius:var(--radius);padding:15px;font-size:16px;font-weight:600;cursor:pointer;margin-top:8px;transition:opacity .15s}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:active{opacity:.85}
+.btn-secondary{background:var(--gray);color:var(--text)}
+.btn-ghost{background:none;border:none;color:var(--red);font-size:15px;font-weight:500;cursor:pointer;padding:12px 0;width:100%;text-align:center;display:block}
+.bottom-nav{display:flex;border-top:1px solid var(--border);flex-shrink:0}
+.bottom-nav button{flex:1;background:none;border:none;padding:9px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--hint);font-weight:500}
+.bottom-nav button.active{color:var(--red)}
+.bottom-nav .ico{font-size:20px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cat-tile{border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 10px;cursor:pointer;text-align:center;transition:all .15s;background:#fff}
+.cat-tile.selected,.cat-tile:hover{border-color:var(--red);background:var(--red-light)}
+.cat-ico{font-size:22px;margin-bottom:5px}
+.cat-lbl{font-size:12px;font-weight:600;line-height:1.3}
+.anon{background:#EAF6F0;color:#1a7a4a;border-radius:var(--radius-sm);padding:9px 12px;font-size:13px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.breadcrumb{display:inline-flex;align-items:center;gap:6px;background:var(--gray);padding:5px 10px;border-radius:20px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.label{font-size:12px;font-weight:600;color:#555;margin-bottom:6px;display:block}
+textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;font-size:15px;font-family:inherit;resize:none;line-height:1.5;height:110px;transition:border-color .15s}
+textarea:focus{outline:none;border-color:var(--red)}
+.char{font-size:11px;color:var(--hint);text-align:right;margin-top:3px}
+
+/* AI thinking indicator */
+.ai-thinking{display:flex;align-items:center;gap:8px;background:var(--slate-light);border-radius:var(--radius-sm);padding:10px 14px;margin:8px 0;font-size:13px;color:var(--slate)}
+.dots span{display:inline-block;width:6px;height:6px;background:var(--slate);border-radius:50%;animation:bounce .9s infinite;margin-right:3px}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* Confirmation */
+.check-circle{width:68px;height:68px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px}
+.commit-box{background:var(--gray);border-radius:var(--radius-sm);padding:14px;margin:12px 0;text-align:left}
+.commit-lbl{font-size:11px;color:var(--hint);margin-bottom:3px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.commit-val{font-size:14px;color:var(--text);font-weight:500}
+.ai-result{background:var(--slate-light);border:1px solid #B5D4F4;border-radius:var(--radius-sm);padding:12px 14px;margin:10px 0;font-size:13px;color:var(--slate);line-height:1.55}
+.ai-result-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;color:var(--slate);opacity:.7}
+
+/* Submissions list */
+.sub-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px}
+.sub-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.sub-cat{font-size:11px;color:var(--hint);font-weight:500}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+.b-review{background:#fff8e6;color:#8a6a00}
+.b-resolved{background:var(--green-light);color:var(--green)}
+.b-received{background:var(--slate-light);color:var(--slate)}
+.sub-text{font-size:13px;color:#333;line-height:1.5;margin-bottom:8px}
+.sub-meta{font-size:11px;color:var(--hint)}
+
+/* Feed cards */
+.feed-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px}
+.feed-cat{font-size:11px;color:var(--red);font-weight:600;margin-bottom:6px}
+.feed-text{font-size:13px;color:#333;line-height:1.5;margin-bottom:10px}
+.feed-actions{display:flex;justify-content:space-between;align-items:center}
+.agree-btn{background:var(--gray);border:none;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text);transition:all .15s}
+.agree-btn.agreed{background:var(--red-light);color:var(--red);border:1px solid var(--red-border)}
+.agree-count{font-size:12px;color:var(--hint)}
+
+/* Recommendations */
+.rec-card{border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;background:#fff}
+.rec-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.rec-title{font-size:15px;font-weight:600;color:var(--text);line-height:1.3;flex:1;padding-right:10px}
+.rec-score{font-size:18px;font-weight:800;color:var(--green);flex-shrink:0}
+.rec-meta{font-size:12px;color:var(--hint);margin-bottom:8px}
+.rec-reason{background:var(--green-light);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;color:var(--green);line-height:1.5;margin-bottom:10px;font-style:italic}
+.rec-cta{display:block;width:100%;text-align:center;background:var(--green-light);color:var(--green);border:none;border-radius:var(--radius-sm);padding:8px;font-size:13px;font-weight:600;cursor:pointer}
+
+/* API key setup */
+.setup-box{background:var(--slate-light);border:1px solid #B5D4F4;border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.setup-input{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:14px;font-family:var(--font-mono,monospace);margin-top:6px;background:#fff}
+.setup-input:focus{outline:none;border-color:var(--slate)}
+
+.section-lbl{font-size:11px;font-weight:700;color:var(--hint);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="proto-bar">⚠ Demo IA — Conecta tu API key de Anthropic</div>
+  <div class="status-bar"><span>9:41</span><span>●●●●○ WiFi 🔋</span></div>
+
+  <!-- ── HOME ── -->
+  <div class="screen active" id="s-home">
+    <div class="nav" style="justify-content:space-between">
+      <span class="wordmark">Deusto Voice</span>
+      <button class="nav-back" style="color:var(--hint);font-size:18px" onclick="go('s-settings')">⚙️</button>
+    </div>
+    <div class="content">
+      <h1>Tu voz importa aquí.</h1>
+      <p>Dinos lo que piensas — en tus propias palabras. La IA te ayuda a llegar a quien puede cambiarlo.</p>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-num">142</div>
+        <div class="stat-lbl">voces elevadas este mes · <strong id="sla-stat">94%</strong> respondidas a tiempo</div>
+      </div>
+      <div class="trust-bar">Revisado por <strong>equipos responsables</strong> · Compromiso de respuesta en <strong>10 días laborales</strong> · Anónimo por diseño</div>
+      <button class="btn btn-primary" onclick="go('s-category')">Eleva tu voz →</button>
+      <button class="btn-ghost" onclick="go('s-for-you')">Ver recomendaciones para ti ✨</button>
+      <button class="btn-ghost" onclick="go('s-feed')">Ver qué dice la comunidad</button>
+    </div>
+    <div class="bottom-nav">
+      <button class="active" onclick="go('s-home')"><span class="ico">🏠</span>Inicio</button>
+      <button onclick="go('s-for-you')"><span class="ico">✨</span>Para ti</button>
+      <button onclick="go('s-submissions')"><span class="ico">📋</span>Mis voces</button>
+      <button onclick="go('s-feed')"><span class="ico">🌐</span>Comunidad</button>
+    </div>
+  </div>
+
+  <!-- ── SETTINGS / API KEY ── -->
+  <div class="screen" id="s-settings">
+    <div class="nav"><button class="nav-back" onclick="go('s-home')">‹</button><span class="nav-title">Configuración</span></div>
+    <div class="content">
+      <div class="setup-box">
+        <span class="label">🔑 Anthropic API Key</span>
+        <p style="font-size:13px;margin-bottom:8px">Introduce tu API key para activar el procesamiento IA de submissions y las recomendaciones personalizadas.</p>
+        <input class="setup-input" id="api-key-input" type="password" placeholder="sk-ant-..." value="">
+        <button class="btn btn-primary" style="margin-top:10px" onclick="saveKey()">Guardar y activar IA</button>
+        <p style="font-size:12px;color:var(--hint);margin-top:8px">La key sólo se guarda en tu navegador (localStorage). Nunca se envía a ningún servidor salvo a api.anthropic.com.</p>
+      </div>
+      <div id="key-status" style="font-size:13px;color:var(--hint);padding:8px 0"></div>
+      <p class="section-lbl">Idioma</p>
+      <button class="btn btn-secondary" onclick="alert('Versión demo: cambio de idioma disponible en la app completa')">ES | EN</button>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY ── -->
+  <div class="screen" id="s-category">
+    <div class="nav"><button class="nav-back" onclick="go('s-home')">‹</button><span class="nav-title">¿De qué trata?</span></div>
+    <div class="content">
+      <p style="margin-bottom:4px">O escribe directamente — la IA detecta el tema automáticamente.</p>
+      <div class="cat-grid">
+        <div class="cat-tile" onclick="selectCat(this,'Espacios e Infraestructura','spaces')"><div class="cat-ico">🏛️</div><div class="cat-lbl">Espacios e Infraestructura</div></div>
+        <div class="cat-tile" onclick="selectCat(this,'Enseñanza y Aprendizaje','teaching')"><div class="cat-ico">📚</div><div class="cat-lbl">Enseñanza y Aprendizaje</div></div>
+        <div class="cat-tile" onclick="selectCat(this,'Servicios al Estudiante','services')"><div class="cat-ico">🎓</div><div class="cat-lbl">Servicios al Estudiante</div></div>
+        <div class="cat-tile" onclick="selectCat(this,'Vida en el Campus','campus_life')"><div class="cat-ico">☕</div><div class="cat-lbl">Vida en el Campus</div></div>
+        <div class="cat-tile" onclick="selectCat(this,'Herramientas Digitales','digital')"><div class="cat-ico">💻</div><div class="cat-lbl">Herramientas Digitales</div></div>
+        <div class="cat-tile" onclick="selectCat(this,'Otra cosa','other')" style="border-style:dashed"><div class="cat-ico">💬</div><div class="cat-lbl">Otra cosa →</div></div>
+      </div>
+      <button class="btn btn-primary" id="cat-next" disabled onclick="go('s-form')" style="opacity:.4">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- ── FORM ── -->
+  <div class="screen" id="s-form">
+    <div class="nav"><button class="nav-back" onclick="go('s-category')">‹</button><span class="nav-title">Tu voz</span></div>
+    <div class="content">
+      <div class="breadcrumb">📂 <span id="cat-label">Espacios</span></div>
+      <div class="anon">🔒 Tu nombre nunca aparece. <button onclick="showAnonInfo()" style="background:none;border:none;color:#1a7a4a;font-size:12px;cursor:pointer;text-decoration:underline;padding:0">¿Cómo funciona?</button></div>
+      <span class="label">¿Qué está pasando? Escribe en tus propias palabras.</span>
+      <textarea id="main-text" maxlength="500" placeholder="Ej: El WiFi del edificio 4 lleva meses roto y es imposible estudiar allí durante las tardes..." oninput="updateCount()"></textarea>
+      <div class="char"><span id="char-left">500</span> caracteres restantes</div>
+      <div id="ai-thinking" style="display:none" class="ai-thinking">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>La IA está analizando tu voz...</span>
+      </div>
+      <div id="ai-preview" style="display:none"></div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="submitVoice()">Enviar →</button>
+      <button class="btn-ghost" onclick="go('s-category')">Cambiar categoría</button>
+    </div>
+  </div>
+
+  <!-- ── CONFIRMATION ── -->
+  <div class="screen" id="s-confirm">
+    <div class="content" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:30px">
+      <div class="check-circle">✓</div>
+      <h1 style="font-size:22px">Tu voz está dentro.</h1>
+      <p style="margin-top:6px">No estás solo/a — <strong id="conf-count">23</strong> personas han elevado voces en esta área este mes.</p>
+      <div class="commit-box" style="width:100%">
+        <div class="commit-lbl">Compromiso de respuesta</div>
+        <div class="commit-val">Antes del <strong id="conf-date"></strong></div>
+        <div style="font-size:12px;color:var(--hint);margin-top:2px">10 días laborales · Equipo: <span id="conf-team">IT Services Helpdesk</span></div>
+      </div>
+      <div id="ai-analysis-box" style="display:none;width:100%">
+        <div class="ai-result">
+          <div class="ai-result-label">📊 Análisis IA</div>
+          <div id="ai-analysis-text"></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--hint);line-height:1.6">Tu voz llega al equipo responsable de forma anónima. Recibirás una notificación cuando cambie el estado.</p>
+      <button class="btn btn-primary" style="margin-top:16px" onclick="go('s-for-you')">Ver recomendaciones para ti ✨</button>
+      <button class="btn btn-secondary" onclick="go('s-feed')">Ver qué dice la comunidad</button>
+      <button class="btn-ghost" onclick="go('s-home')">Volver al inicio</button>
+    </div>
+  </div>
+
+  <!-- ── FOR YOU (Recommendations) ── -->
+  <div class="screen" id="s-for-you">
+    <div class="nav" style="justify-content:space-between">
+      <span class="nav-title">Para ti ✨</span>
+      <span style="font-size:11px;color:var(--hint)">Actualizado por IA</span>
+    </div>
+    <div class="content">
+      <p style="margin-bottom:16px;font-size:13px">Oportunidades de participación seleccionadas según tu historial en Deusto Voice.</p>
+      <div id="rec-loading" class="ai-thinking" style="display:none"><div class="dots"><span></span><span></span><span></span></div><span>Buscando oportunidades relevantes...</span></div>
+      <div id="rec-container"></div>
+      <button class="btn btn-secondary" onclick="loadRecommendations()">🔄 Actualizar recomendaciones</button>
+    </div>
+    <div class="bottom-nav">
+      <button onclick="go('s-home')"><span class="ico">🏠</span>Inicio</button>
+      <button class="active" onclick="go('s-for-you')"><span class="ico">✨</span>Para ti</button>
+      <button onclick="go('s-submissions')"><span class="ico">📋</span>Mis voces</button>
+      <button onclick="go('s-feed')"><span class="ico">🌐</span>Comunidad</button>
+    </div>
+  </div>
+
+  <!-- ── MY SUBMISSIONS ── -->
+  <div class="screen" id="s-submissions">
+    <div class="nav"><span class="nav-title">Mis voces</span></div>
+    <div class="content">
+      <div id="my-submissions-container">
+        <div class="sub-card">
+          <div class="sub-header"><div class="sub-cat">Espacios e Infraestructura</div><div class="badge b-review">En revisión</div></div>
+          <div class="sub-text">El WiFi del edificio 4 lleva meses roto y es imposible estudiar allí durante las tardes.</div>
+          <div class="sub-meta">Enviada 3 nov · Pasada a IT Services Helpdesk · Respuesta esperada: 14 nov · 31 personas de acuerdo</div>
+        </div>
+        <div class="sub-card">
+          <div class="sub-header"><div class="sub-cat">Servicios al Estudiante</div><div class="badge b-resolved">Resuelta ✓</div></div>
+          <div class="sub-text">La cafetería cierra demasiado pronto los viernes — a las 14h ya no queda nada caliente.</div>
+          <div class="sub-meta">Enviada 15 oct · Resuelta 28 oct · 18 personas de acuerdo</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button onclick="go('s-home')"><span class="ico">🏠</span>Inicio</button>
+      <button onclick="go('s-for-you')"><span class="ico">✨</span>Para ti</button>
+      <button class="active"><span class="ico">📋</span>Mis voces</button>
+      <button onclick="go('s-feed')"><span class="ico">🌐</span>Comunidad</button>
+    </div>
+  </div>
+
+  <!-- ── FEED ── -->
+  <div class="screen" id="s-feed">
+    <div class="nav" style="justify-content:space-between"><span class="nav-title">La comunidad dice</span></div>
+    <div class="content">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Toca <strong>Acuerdo</strong> en lo que compartas.</p>
+      <div id="feed-container">
+        <div class="feed-card"><div class="feed-cat">Espacios e Infraestructura</div><div class="feed-text">El WiFi del edificio 4 lleva meses roto y es imposible estudiar allí durante las tardes.</div><div class="feed-actions"><button class="agree-btn agreed" onclick="toggleAgree(this,31)">✓ Acuerdo</button><span class="agree-count" id="fc0">31 de acuerdo</span></div></div>
+        <div class="feed-card"><div class="feed-cat">Vida en el Campus</div><div class="feed-text">Las zonas de estudio silencioso no se respetan porque no hay señalización clara.</div><div class="feed-actions"><button class="agree-btn" onclick="toggleAgree(this,47)">Acuerdo</button><span class="agree-count" id="fc1">47 de acuerdo</span></div></div>
+        <div class="feed-card"><div class="feed-cat">Servicios al Estudiante</div><div class="feed-text">La información para estudiantes internacionales sólo está en español y genera errores en la matrícula.</div><div class="feed-actions"><button class="agree-btn" onclick="toggleAgree(this,62)">Acuerdo</button><span class="agree-count" id="fc2">62 de acuerdo</span></div></div>
+        <div class="feed-card"><div class="feed-cat">Enseñanza y Aprendizaje</div><div class="feed-text">Las fechas de entrega de diferentes asignaturas siempre se acumulan en la misma semana sin coordinación.</div><div class="feed-actions"><button class="agree-btn" onclick="toggleAgree(this,88)">Acuerdo</button><span class="agree-count" id="fc3">88 de acuerdo</span></div></div>
+        <div class="feed-card"><div class="feed-cat">Herramientas Digitales</div><div class="feed-text">La plataforma de videoconferencias se cae cuando hay más de 30 personas en la sesión.</div><div class="feed-actions"><button class="agree-btn" onclick="toggleAgree(this,19)">Acuerdo</button><span class="agree-count" id="fc4">19 de acuerdo</span></div></div>
+      </div>
+      <button class="btn-ghost" onclick="go('s-category')">+ Elevar tu propia voz</button>
+    </div>
+    <div class="bottom-nav">
+      <button onclick="go('s-home')"><span class="ico">🏠</span>Inicio</button>
+      <button onclick="go('s-for-you')"><span class="ico">✨</span>Para ti</button>
+      <button onclick="go('s-submissions')"><span class="ico">📋</span>Mis voces</button>
+      <button class="active"><span class="ico">🌐</span>Comunidad</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ──
+let selectedCategory = '';
+let selectedCategoryLabel = '';
+let apiKey = localStorage.getItem('dv_api_key') || '';
+let lastAiResult = null;
+const teamMap = {spaces:'Facilities Management',teaching:'Academic Affairs',services:'Student Services',digital:'IT Services Helpdesk',campus_life:'Student Experience',other:'Student Services'};
+const countMap = {spaces:23,teaching:15,services:31,digital:19,campus_life:8,other:12};
+
+// ── Navigation ──
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollTop = 0;
+  if(id==='s-for-you' && !document.getElementById('rec-container').children.length) loadRecommendations();
+}
+
+// ── Category ──
+function selectCat(tile, label, key) {
+  document.querySelectorAll('.cat-tile').forEach(t=>t.classList.remove('selected'));
+  tile.classList.add('selected');
+  selectedCategory = key;
+  selectedCategoryLabel = label;
+  document.getElementById('cat-label').textContent = label;
+  const btn = document.getElementById('cat-next');
+  btn.disabled = false; btn.style.opacity = '1';
+}
+
+// ── Char counter ──
+function updateCount(){
+  const v = document.getElementById('main-text').value;
+  document.getElementById('char-left').textContent = 500 - v.length;
+}
+
+// ── API key ──
+function saveKey(){
+  const k = document.getElementById('api-key-input').value.trim();
+  if(!k.startsWith('sk-ant-')){
+    document.getElementById('key-status').textContent = '⚠ La key debe empezar con sk-ant-';
+    return;
+  }
+  apiKey = k;
+  localStorage.setItem('dv_api_key',k);
+  document.getElementById('key-status').textContent = '✓ API key guardada. La IA está activa.';
+  setTimeout(()=>go('s-home'),1200);
+}
+
+function showAnonInfo(){
+  alert('Anonimato arquitectónico:\n\n1. Tu nombre, email y matrícula NUNCA se almacenan.\n2. El sistema sólo guarda tu rol (estudiante/staff/profesor).\n3. Ni siquiera los administradores pueden identificarte.\n4. El anonimato se aplica en el servidor, no sólo en la interfaz.');
+}
+
+// ── Submit voice with AI processing ──
+async function submitVoice(){
+  const text = document.getElementById('main-text').value.trim();
+  if(text.length < 10){ alert('Por favor escribe al menos una frase.'); return; }
+
+  if(apiKey){
+    document.getElementById('ai-thinking').style.display = 'flex';
+    document.getElementById('ai-preview').style.display = 'none';
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:400,
+          system:`Eres el procesador de submissions de Deusto Voice, una plataforma de participación universitaria.
+Analiza la submission y devuelve SOLO JSON válido sin markdown:
+{
+  "category_confirmed": "spaces|teaching|services|digital|campus_life|other",
+  "sentiment": -1.0,
+  "urgency": "low|medium|high",
+  "themes": ["tag1","tag2"],
+  "summary_es": "Resumen en 1 frase clara del problema planteado",
+  "routing_team": "nombre del equipo responsable"
+}`,
+          messages:[{role:'user',content:`Categoría seleccionada: ${selectedCategory}\nTexto: ${text}`}]
+        })
+      });
+      const data = await res.json();
+      const raw = data.content?.[0]?.text || '{}';
+      lastAiResult = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    } catch(e){ lastAiResult = null; }
+    document.getElementById('ai-thinking').style.display = 'none';
+  }
+
+  // Set confirmation data
+  const team = lastAiResult?.routing_team || teamMap[selectedCategory] || 'Student Services';
+  const count = countMap[selectedCategory] || 20;
+  const deadline = new Date(); deadline.setDate(deadline.getDate()+14);
+  const dateStr = deadline.toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+
+  document.getElementById('conf-count').textContent = count;
+  document.getElementById('conf-date').textContent = dateStr;
+  document.getElementById('conf-team').textContent = team;
+
+  if(lastAiResult?.summary_es){
+    document.getElementById('ai-analysis-text').innerHTML =
+      `<strong>Tema:</strong> ${lastAiResult.themes?.join(', ')||'-'} &nbsp;·&nbsp; <strong>Urgencia:</strong> ${lastAiResult.urgency||'-'}<br><br>${lastAiResult.summary_es}`;
+    document.getElementById('ai-analysis-box').style.display = 'block';
+  }
+
+  // Add to my submissions
+  const card = document.createElement('div');
+  card.className = 'sub-card';
+  card.innerHTML = `<div class="sub-header"><div class="sub-cat">${selectedCategoryLabel}</div><div class="badge b-received">Recibida</div></div>
+    <div class="sub-text">${text.substring(0,140)}${text.length>140?'...':''}</div>
+    <div class="sub-meta">Enviada ahora · Pasada a ${team} · 0 personas de acuerdo</div>`;
+  document.getElementById('my-submissions-container').prepend(card);
+
+  go('s-confirm');
+  document.getElementById('main-text').value='';
+  updateCount();
+}
+
+// ── Recommendations via AI ──
+async function loadRecommendations(){
+  const container = document.getElementById('rec-container');
+  const loading = document.getElementById('rec-loading');
+  container.innerHTML='';
+  loading.style.display='flex';
+
+  const opportunities = [
+    {id:'opp1',title:'Presupuesto Participativo — Renovación Campus 2026',description:'Vota cómo se asignan €120,000 en mejoras del campus entre 8 proyectos finalistas.',date:'Hasta el 22 nov',location:'Online (5 min)',organiser:'Rectorado',category:'spaces'},
+    {id:'opp2',title:'Grupo de Trabajo: Herramientas IA en el Aula',description:'Co-diseña con el profesorado las directrices de uso de IA en evaluaciones.',date:'Jueves 21 nov, 16h',location:'Sala B.204',organiser:'Vicerrectorado Académico',category:'teaching'},
+    {id:'opp3',title:'Encuesta: Experiencia de Estudiantes Internacionales',description:'Tu perspectiva mejora directamente el programa de acogida del próximo curso.',date:'Hasta el 30 nov',location:'Online (10 min)',organiser:'Oficina Internacional',category:'services'},
+    {id:'opp4',title:'Beta Testers: Nueva App Deusto 3.0',description:'Prueba la nueva versión de la app antes del lanzamiento oficial y da feedback directo al equipo.',date:'15–22 nov',location:'Tu móvil',organiser:'Transformación Digital',category:'digital'},
+    {id:'opp5',title:'Asamblea Abierta: Bienestar Estudiantil',description:'Propón y vota iniciativas de salud mental, espacios de descanso y servicios de apoyo.',date:'Miércoles 20 nov, 18h',location:'Aula Magna',organiser:'Delegación de Estudiantes',category:'campus_life'}
+  ];
+
+  let recommendations;
+  if(apiKey){
+    try {
+      const profile = {role:'student',recent_themes:['wifi','infrastructure','digital'],recent_agreements:['campus_life','services']};
+      const res = await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:600,
+          system:`Eres el motor de recomendaciones de Deusto Voice.
+Dado el perfil del usuario y las oportunidades disponibles, selecciona las 3 más relevantes.
+Devuelve SOLO JSON válido sin markdown:
+{"recommendations":[{"opportunity_id":"...","relevance_score":0.0,"reason":"1 frase personal y específica en español explicando por qué es relevante para ESTE usuario concreto"}]}
+Máximo 3 recomendaciones. El reason debe ser personal, no genérico.`,
+          messages:[{role:'user',content:`Perfil: ${JSON.stringify(profile)}\nOportunidades: ${JSON.stringify(opportunities.map(o=>({id:o.id,title:o.title,category:o.category})))}`}]
+        })
+      });
+      const data = await res.json();
+      const parsed = JSON.parse((data.content?.[0]?.text||'{}').replace(/```json|```/g,'').trim());
+      recommendations = parsed.recommendations?.map(r=>({
+        ...opportunities.find(o=>o.id===r.opportunity_id),
+        score: r.relevance_score,
+        reason: r.reason
+      })).filter(Boolean);
+    } catch(e){ recommendations = null; }
+  }
+
+  // Fallback to static recommendations
+  if(!recommendations?.length){
+    recommendations = [
+      {...opportunities[0], score:0.92, reason:'Has señalado problemas de infraestructura — este voto asigna presupuesto directamente a mejoras del campus.'},
+      {...opportunities[1], score:0.85, reason:'Tus submissions sobre herramientas digitales indican interés en cómo la tecnología afecta al aprendizaje.'},
+      {...opportunities[4], score:0.76, reason:'Muchas de las voces que has apoyado son de vida en el campus — esta asamblea decide sobre estos temas.'}
+    ];
+  }
+
+  loading.style.display='none';
+  if(!recommendations.length){
+    container.innerHTML='<p style="color:var(--hint);text-align:center;padding:20px 0">No hay oportunidades relevantes esta semana. Vuelve pronto.</p>';
+    return;
+  }
+  recommendations.forEach(rec=>{
+    const pct = Math.round((rec.score||0.8)*100);
+    const card = document.createElement('div');
+    card.className='rec-card';
+    card.innerHTML=`
+      <div class="rec-header">
+        <div class="rec-title">${rec.title}</div>
+        <div class="rec-score">${pct}%</div>
+      </div>
+      <div class="rec-meta">📅 ${rec.date} &nbsp;·&nbsp; 📍 ${rec.location} &nbsp;·&nbsp; ${rec.organiser}</div>
+      <div class="rec-reason">"${rec.reason}"</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">${rec.description}</p>
+      <button class="rec-cta">Ver oportunidad →</button>`;
+    container.appendChild(card);
+  });
+}
+
+// ── Feed agree toggle ──
+function toggleAgree(btn,base){
+  const agreed=btn.classList.toggle('agreed');
+  const id=btn.parentElement.querySelector('.agree-count').id;
+  const el=document.getElementById(id);
+  const n=parseInt(el.textContent)+( agreed?1:-1);
+  el.textContent=n+' de acuerdo';
+  btn.textContent=agreed?'✓ Acuerdo':'Acuerdo';
+}
+
+// ── Init ──
+if(apiKey) document.getElementById('api-key-input').value=apiKey;
+// Set response deadline on home load
+const dl=new Date(); dl.setDate(dl.getDate()+14);
+</script>
+</body>
+</html>
